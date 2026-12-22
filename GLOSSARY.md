@@ -25,7 +25,7 @@ An **Element** drawn between two ends, each attached to another **Element** anyw
 _Avoid_: Link, connector, arrow
 
 **Group**:
-An **Element** that holds others in an arrangement made by hand. Inside a **Diagram** it is a single **Node**, and layout never rearranges its contents.
+An **Element** that holds others where they were put by hand. Inside a **Diagram** it is a single **Node**, and layout never rearranges its contents.
 
 **Container**:
 A shape with other **Elements** inside it, such as a box named "VPC". Inside a **Diagram**, layout arranges its contents.
@@ -44,11 +44,35 @@ The set of defaults and drawing rules that gives a **Scene** its appearance wher
 _Avoid_: Theme, skin
 
 **Layout style**:
-The kind of arrangement automatic layout gives a **Diagram**, such as directed, where everything runs one way, or compact. One or more layout engines can provide the same style.
+The kind of **Arrangement** automatic layout produces, such as directed, where everything runs one way, or compact. One or more layout engines can provide the same style.
 _Avoid_: Layout mode, algorithm
 
+**Arrangement**:
+Where the **Nodes** and **Edges** of a **Diagram** are, from its start or from one **Rearrange** to the next. Each has its own **Layout style**. Smaller changes adjust it without starting a new one.
+_Avoid_: Layout, picture, state
+
+**Rearrange**:
+To lay out a whole **Diagram** again in a **Transition**, starting a new **Arrangement**.
+_Avoid_: Relayout, reflow, tidy
+
+**Make room**:
+To fit a change into the current **Arrangement** by shifting **Nodes** just enough, without changing their order.
+_Avoid_: Reflow, push
+
+**Keep still**:
+To fit a change into the current **Arrangement** without moving any **Node** already there.
+_Avoid_: Hold, freeze
+
+**Recompute**:
+To lay out an existing **Arrangement** again, leaving every other one as it is.
+_Avoid_: Refresh, rebuild
+
+**Placed**:
+Said of a **Node** put somewhere by hand. It stays there until the next **Rearrange**, which is free to move it.
+_Avoid_: Moved, fixed
+
 **Pinned**:
-Said of a **Node** that was placed by hand, so automatic layout leaves it where it is and works around it.
+Said of a **Node** put somewhere by hand that new **Rearranges** also have to work around, until it is unpinned.
 _Avoid_: Locked, fixed
 
 **Size**:

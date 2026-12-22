@@ -1,6 +1,6 @@
-# Each Diagram chooses its layout style and engine
+# Each Arrangement chooses its layout style and engine
 
-A Diagram has a layout style and the engine that provides it, shown together to the author, such as "Directed (Shoal)" or "Compact (TALA)". We chose this over a single engine because the two draw different pictures and neither is better everywhere: Shoal follows one direction, moves less when it lays out again and is about 100 times faster, while TALA is more compact and has fewer bends and crossings.
+Each Arrangement of a Diagram has a layout style, the engine that provides it and the engine's settings. The author sees style and engine together, such as "Directed (Shoal)" or "Compact (TALA)". We chose this over a single engine because the two draw different pictures and neither is better everywhere: Shoal follows one direction, moves less when it lays out again and is about 100 times faster, while TALA is more compact and has fewer bends and crossings.
 
 ## Considered Options
 
@@ -13,5 +13,5 @@ A Diagram has a layout style and the engine that provides it, shown together to 
 - The file format and the agent interface name the engine. A Scene whose engine is no longer available still opens and plays, because positions and routes are saved. Only a new layout needs another engine.
 - Pygmalion's own code holds Nodes in place, places new ones and applies pins, the same way for every engine. An engine only makes full layouts and routes Edges.
 - An engine's own quirks, such as what a pin is relative to or whether it resizes Nodes, must not reach the author.
-- In v1 the choice applies to the whole Timeline, and changing it lays the Diagram out again.
+- The choice is a setting of the Rearrange that starts the Arrangement, or of the Diagram for its first one. A new Rearrange takes over the choice in force. Changing it recomputes that Arrangement only. This was first decided for the whole Timeline, and changed once Arrangements were saved separately ([ADR 0005](0005-arrangements-are-saved-and-later-edits-adjust-them.md)).
 - Shoal is the default and is built first. TALA is in the v1 spec, but v1 can be released without it.
