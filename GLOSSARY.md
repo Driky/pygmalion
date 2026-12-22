@@ -9,7 +9,7 @@ What an author creates and animates: a set of **Elements** and the **Timeline** 
 _Avoid_: Composition, canvas, presentation
 
 **Element**:
-A visible thing in a **Scene**, placed directly in it or inside a **Diagram**.
+A thing placed in a **Scene**, directly or inside a **Diagram**. It is usually visible.
 _Avoid_: Object, shape, item
 
 **Diagram**:
