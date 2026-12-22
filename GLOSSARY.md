@@ -63,17 +63,53 @@ _Avoid_: Active, enabled
 The time axis of a **Scene**, holding its **Actions**, **Keyframes** and **Markers**.
 _Avoid_: Sequence, storyboard
 
+**Track**:
+Everything that changes one property of one **Element** along the **Timeline**.
+_Avoid_: Lane, layer, channel
+
 **Keyframe**:
-The value of one property of one **Element** at one moment on the **Timeline**.
+The value of one property of one **Element** at one moment on the **Timeline**, set directly by an author.
 
 **Action**:
-A meaningful animation placed on the **Timeline** with a start and a duration, such as revealing an **Element**. It generates **Keyframes** and keeps its intent, so they are recalculated when the **Scene** changes.
+A meaningful animation placed on the **Timeline** with a start and an end, such as revealing an **Element**. It keeps its intent, so its motion always follows the current **Scene**.
 _Avoid_: Effect, animation, transition
 
+**Transition**:
+An **Action** that holds a set of changes to the **Scene**, such as an added **Node**, and animates everything those changes affect.
+_Avoid_: Step, state, slide
+
+**Follow**:
+An **Action** that sets a property from a value provided by another **Action**, such as a counter that rises as particles arrive.
+_Avoid_: Expression, formula, binding
+
+**Temporary**:
+Said of an **Action** that adds to the current value of a property and leaves no trace when it ends, such as a shake. Every other **Action** is lasting: its final value holds.
+_Avoid_: Additive, transient
+
+**Link**:
+To tie the start or end of an **Action**, or a **Marker**, to another **Action** or **Marker** with an offset, so that it moves when the other one does.
+_Avoid_: Anchor, attach, parent
+
+**Conflict**:
+Two changes to the same property that came to overlap in time through an edit made elsewhere, and that the author still has to resolve.
+_Avoid_: Collision, clash
+
 **Detach**:
-To turn an **Action** into ordinary, directly editable **Keyframes**, ending its link to the original intent.
+To turn an **Action** into ordinary, directly editable **Keyframes**, losing the original intent. Not every **Action** allows it.
 _Avoid_: Bake, flatten, expand
 
+**Release**:
+To make an attached end of an **Edge** loose at a moment on the **Timeline**.
+_Avoid_: Detach, disconnect
+
+**Attach**:
+To connect a loose end of an **Edge** to an **Element**, possibly at a moment on the **Timeline**.
+_Avoid_: Link, bind
+
 **Marker**:
-A named moment on the **Timeline** that can be jumped to. It changes nothing in the picture.
+A named moment on the **Timeline** that can be jumped to and that **Actions** can be linked to. It changes nothing in the picture.
 _Avoid_: Step, bookmark, chapter
+
+**Recording range**:
+The part of the **Timeline** that becomes a video. It never changes the **Scene**, whose own length follows its content.
+_Avoid_: Scene duration, work area
