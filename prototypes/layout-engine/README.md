@@ -29,6 +29,20 @@ For [How layout behaves when a Diagram changes over time](https://github.com/Dri
 |---|---|
 | `over-time.js` | Hold, make room and lay out again, plus how an early insert reaches saved later arrangements |
 | `over-time-numbers.js`, `.txt` | Movement and picture quality for each, on every Diagram |
-| `many-changes.js`, `.txt` | How the 30-Node picture gets worse over 10 additions. "Make room" crashes in 2 of 8 runs, left out of its averages |
+| `many-changes.js`, `.txt` | How the 30-Node picture gets worse over 10 additions. "Make room" crashes in 2 of 8 runs, when a Node is added to an empty Container |
 | `mixed-engines.js`, `.txt` | One engine before a new layout and another after it, with the early insert |
 | `morph.js` | Bends an Edge from one route to another without a snap |
+
+## Make room
+
+For [Make room: fitting a change into an Arrangement](https://github.com/Driky/pygmalion/issues/25). Open `make-room.html`. Rebuild it with `node bundle-make-room.js`, which reuses the engines inside `tala-or-shoal.html`.
+
+| File | What it holds |
+|---|---|
+| `make-room.js` | Second version of Make room. Keep still is the same code with a shift limit of 0 |
+| `situations.js`, `make-room-page.html` | What the page shows, and the page itself |
+| `reference.js`, `.txt` | Both sizes of the reference Scene with the early insert, with and without a Rearrange |
+| `fuzz.js`, `.txt` | Random additions, removals, drags, size and Container changes around Placed and Pinned Nodes, checked against the rules |
+| `many-changes-2.js`, `.txt`, `ten-additions.js`, `.json` | 10 additions, compared with Keep still, Rearrange and the first versions |
+| `prices.txt` | The same with other prices for moving Nodes and other shift limits, on 12 orders |
+| `suggest.js`, `.txt` | When a fresh layout would be clearly better |

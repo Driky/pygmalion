@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PROTOTYPE: Make room</title>
+<style>
+:root{--bg:#fbfbfa;--fg:#1d2126;--mut:#5f6771;--line:#dcdfe3;--card:#fff;--node:#fff;--stroke:#59636f;--edge:#6b7683;--cont:#eef1f4;--acc:#2f6fdb;--bad:#c23a2b;--new:#1f8a5b;--mv:#b86a00}
+@media(prefers-color-scheme:dark){:root{--bg:#16181b;--fg:#e8eaed;--mut:#9aa3ad;--line:#30353b;--card:#1c1f23;--node:#262b31;--stroke:#8c97a4;--edge:#8e99a6;--cont:#20252a;--acc:#6aa0ff;--bad:#ff7d6e;--new:#4cc38a;--mv:#f0a545}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.45 system-ui,sans-serif;padding:16px 20px 28px}
+h1{font-size:18px;margin:0 0 2px}h1 small{color:var(--mut);font-weight:400}p{margin:0 0 12px;color:var(--mut);max-width:90ch}
+#steps{position:sticky;top:0;background:var(--bg);z-index:2;padding:8px 0;margin:0;border-bottom:1px solid var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 8px}.row>b{width:104px;font-weight:600;font-size:13px}
+button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:7px;padding:4px 10px;cursor:pointer}
+button:hover{border-color:var(--acc)}button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}@media(prefers-color-scheme:dark){button[aria-pressed=true]{color:#10141a}}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:12px}
+section header{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;padding:9px 13px 0}h2{font-size:15px;margin:0}section header span{color:var(--mut);font-size:12.5px}
+svg{display:block;width:100%;height:380px}.st{padding:4px 13px 10px;font-size:13px;color:var(--mut)}.st b{color:var(--fg);font-weight:600}.st .bad{color:var(--bad);font-weight:600}.st .sug{color:var(--acc);font-weight:600}
+.n rect{fill:var(--node);stroke:var(--stroke);stroke-width:1.5}.n text{fill:var(--fg);font-size:13px;text-anchor:middle;dominant-baseline:central}
+.c rect{fill:var(--cont);stroke:var(--line);stroke-width:1.5}.c text{fill:var(--mut);font-size:12.5px;font-weight:600}
+.n.held rect{stroke:var(--acc);stroke-width:3}.n.new rect{stroke:var(--new);stroke-width:3}.n.mv rect{stroke:var(--mv);stroke-width:3}
+.e{fill:none;stroke:var(--edge);stroke-width:1.5}.e.new{stroke:var(--new);stroke-width:2}.l rect{fill:var(--card);opacity:.88}.l text{fill:var(--mut);font-size:11.5px;text-anchor:middle;dominant-baseline:central}
+.ghost{fill:none;stroke:var(--mv);stroke-dasharray:4 4;opacity:.8}.key i{display:inline-block;width:12px;height:12px;border:3px solid;border-radius:3px;vertical-align:-2px;margin:0 4px 0 12px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;font-variant-numeric:tabular-nums;margin:6px 0 12px}th,td{padding:5px 12px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}th{font-weight:600;font-size:12.5px;color:var(--mut)}tr.me td{font-weight:600}h3{font-size:15px;margin:22px 0 2px}
+</style></head><body>
+<h1>Can Make room be the default? <small>throwaway prototype</small></h1>
+<p>The same Timeline, three ways, with both engines running live in this page. Step through a situation and compare what moves with how tidy the picture stays.</p>
+<div class="row" id="sit"><b>Situation</b></div>
+<div class="row" id="eng"><b>Engine</b></div><div class="row" id="ready"><b>Opens a gap</b></div><div class="row" id="lim"><b>Shift limit</b></div>
+<p id="note"></p><div class="row" id="steps"><b>Step</b></div>
+<p class="key" style="margin-top:10px"><i style="border-color:var(--new);margin-left:0"></i>new<i style="border-color:var(--mv)"></i>moved in this step, with a dashed outline of where it was<i style="border-color:var(--acc)"></i>Placed or Pinned</p>
+<div id="panes"></div>
+<h3>After 10 additions to the 30-Node Scene</h3><p>Averages over 20 random orders. "Broken" means Containers overlap, or an Edge runs through a Node.</p><div class="scroll">/*TABLE*/</div>
+<script>/*SCENES*/</script><script id="wasm" type="text/plain">/*WASM*/</script>
+<script>
+const $=s=>document.querySelector(s),NS='http://www.w3.org/2000/svg';let W;
+async function load(){const b=Uint8Array.from(atob($('#wasm').textContent),c=>c.charCodeAt(0));const s=new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'));const m=await WebAssembly.compile(await new Response(s).arrayBuffer());W=(await WebAssembly.instantiate(m,Object.fromEntries(WebAssembly.Module.imports(m).map(i=>[i.module,{}])))).exports}
+function call(req){const i=new TextEncoder().encode(JSON.stringify(req)),p=W.buf(i.length);new Uint8Array(W.memory.buffer,p,i.length).set(i);const o=W.call(p,i.length),n=new DataView(W.memory.buffer).getUint32(o,true);const t=new TextDecoder().decode(new Uint8Array(W.memory.buffer,o+4,n));W.release(o,n+4);return JSON.parse(t)}
+const READY={rarely:['Rarely',{each:80,shift:8}],balanced:['Balanced',{}],often:['Often',{each:3,shift:.1}]},LIMIT={half:['60 px',{limit:60}],auto:['Size of the new Node',{}],none:['No limit',{limit:Infinity}]};
+const WAYS={still:['Keep still','nothing already there moves'],room:['Make room','Nodes shift just enough, and never change order'],again:['Rearrange at every step','a new layout each time, lined up with the one before']};
+const S={s:SITUATIONS[0],k:0,ins:false,engine:'shoal',ready:'balanced',lim:'auto'},P={};
+const tick=()=>new Promise(r=>setTimeout(r,15));let job=0;
+function solve(){const R=makeRoom(call,{...READY[S.ready][1],...LIMIT[S.lim][1]});S.R=R;for(const h in WAYS){const p=P[h];p.err=null;try{p.base=R.timeline(S.s.list(false),S.engine,S.s.dir,h);p.all=S.ins?R.earlyInsert(p.base,S.s.j,S.s.list(true),h):p.base;p.view=bb(p.all.concat(p.base))}catch(x){p.err=x.message;p.all=null;console.error(x)}}}
+const bb=l=>{let a=1e9,b=1e9,c=-1e9,d=-1e9;const f=(x,y)=>{a=Math.min(a,x);b=Math.min(b,y);c=Math.max(c,x);d=Math.max(d,y)};for(const s of l){for(const r of Object.values(s.out.boxes)){f(r[0],r[1]);f(r[0]+r[2],r[1]+r[3])}for(const r of Object.values(s.out.routes))r.forEach(q=>f(...q))}return[a-20,b-20,c-a+40,d-b+40]};
+const el=(t,a,p)=>{const x=document.createElementNS(NS,t);for(const k in a)x.setAttribute(k,a[k]);p&&p.append(x);return x};
+function line(r){if(r.length<3)return'M'+r.join('L');let s='M'+r[0];for(let i=1;i<r.length-1;i++){const a=r[i-1],b=r[i],c=r[i+1],l=(u,v)=>Math.hypot(u[0]-v[0],u[1]-v[1])||1,q=Math.min(8,l(a,b)/2,l(b,c)/2),m=u=>[b[0]+(u[0]-b[0])*q/l(u,b),b[1]+(u[1]-b[1])*q/l(u,b)];s+='L'+m(a)+'Q'+b+' '+m(c)}return s+'L'+r.at(-1)}
+const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t),ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,ctr=r=>[r[0]+r[2]/2,r[1]+r[3]/2];
+const movedBy=(a,b,i)=>a&&a.out.boxes[i]&&b.out.boxes[i]?Math.hypot(...ctr(a.out.boxes[i]).map((v,k)=>v-ctr(b.out.boxes[i])[k])):0;
+function paint(h,s,prev,o,op,done){const p=P[h],svg=p.svg;svg.replaceChildren();svg.setAttribute('viewBox',p.view.join(' '));const g=s.g,dep=n=>{let d=0;while(n=n.parent&&g.nodes.find(x=>x.id===n.parent))d++;return d};
+ const node=n=>{const r=o.boxes[n.id];if(!r)return;const held=s.hand?.[n.id],mv=prev&&!n.container&&movedBy(prev,s,n.id)>1,fresh=prev&&!prev.out.boxes[n.id];if(done&&mv&&h!=='again'){const b=prev.out.boxes[n.id];el('rect',{class:'ghost',x:b[0],y:b[1],width:b[2],height:b[3],rx:7},svg)}const x=el('g',{class:(n.container?'c':'n')+(held?' held':'')+(fresh&&!n.container?' new':'')+(mv&&!held?' mv':''),opacity:op[n.id]??1},svg);el('rect',{x:r[0],y:r[1],width:r[2],height:r[3],rx:n.container?10:7},x);const t=el('text',n.container?{x:r[0]+12,y:r[1]+17}:{x:r[0]+r[2]/2,y:r[1]+r[3]/2},x);t.textContent=n.label+(held?(held==='pinned'?' 📌':' ✋'):'')};
+ g.nodes.filter(n=>n.container).sort((a,b)=>dep(a)-dep(b)).forEach(node);
+ for(const e of g.edges){const r=o.routes[e.id];if(r)el('path',{class:'e'+(prev&&!prev.out.routes[e.id]?' new':''),d:line(r),'marker-end':`url(#a-${h})`,opacity:op[e.id]??1},svg)}
+ const d=el('defs',{},svg),m=el('marker',{id:'a-'+h,viewBox:'0 0 8 8',refX:7,refY:4,markerWidth:7,markerHeight:7,orient:'auto'},d);el('path',{d:'M0 0L8 4L0 8z',fill:'var(--edge)'},m);
+ g.nodes.filter(n=>!n.container).forEach(node);if(done)for(const e of g.edges){const l=s.out.labels[e.id];if(!l||!e.label)continue;const x=el('g',{class:'l'},svg);el('rect',{x:l[0],y:l[1],width:l[2],height:l[3],rx:4},x);el('text',{x:l[0]+l[2]/2,y:l[1]+l[3]/2},x).textContent=e.label}}
+function show(h,k,anim){const p=P[h];cancelAnimationFrame(p.raf);if(!p.all){p.svg.replaceChildren();p.st.innerHTML='<span class="bad">'+p.err+'</span>';return}const s=p.all[k],a=k?p.all[k-1]:null;stats(h,s,a,k);
+ if(!a||!anim||matchMedia('(prefers-reduced-motion:reduce)').matches){paint(h,s,a,s.out,{},true);return}const R={};for(const i in s.out.routes)if(a.out.routes[i])R[i]=pairUp(a.out.routes[i],s.out.routes[i]);const t0=performance.now();
+ const f=now=>{const t=Math.min(1,(now-t0)/1200);if(t>=1){paint(h,s,a,s.out,{},true);return}const q=ease(Math.min(1,t/.75)),ap=Math.max(0,(t-.65)/.35),o={boxes:{},routes:{}},op={};for(const i in s.out.boxes)a.out.boxes[i]?o.boxes[i]=mix(a.out.boxes[i],s.out.boxes[i],q):(o.boxes[i]=s.out.boxes[i],op[i]=ap);for(const i in s.out.routes)R[i]?o.routes[i]=R[i][0].map((v,j)=>mix(v,R[i][1][j],q)):(o.routes[i]=s.out.routes[i],op[i]=ap);paint(h,s,a,o,op,false);p.raf=requestAnimationFrame(f)};p.raf=requestAnimationFrame(f)}
+function stats(h,s,a,k){const m=s.m,bad=m.overlaps+m.escapes+m.through_nodes,L=Math.round(Object.values(s.out.routes).reduce((t,r)=>t+S.R.length(r),0)),subj=new Set([...(s.notes||[]).map(n=>n.id),...Object.keys(s.g.drag||{})]);let t=`<b>${m.crossings}</b> crossings · <b>${L.toLocaleString('en')}</b> px of Edges`;
+ const list=(x,y)=>x.g.nodes.filter(n=>!n.container&&!subj.has(n.id)).map(n=>[n.id,movedBy(x,y,n.id)]).filter(v=>v[1]>1);const say=v=>v.length?`<b>${v.length}</b> Node${v.length>1?'s':''} moved, by up to <b>${Math.round(Math.max(...v.map(x=>x[1])))}</b> px`:'nothing moved';
+ if(a)t+=' · this step: '+say(list(a,s));if(S.ins&&k>=S.s.j){const b=P[h].base[Math.max(k-1,S.s.j-1)];t+='<br>Compared with before the early insert, at this moment: '+say(list(b,s))}
+ if(bad)t+=` · <span class="bad">${m.overlaps+m.escapes?m.overlaps+m.escapes+' overlaps ':''}${m.through_nodes?m.through_nodes+' Edges through a Node':''}</span>`;
+ const forced=(s.notes||[]).find(n=>n.forced);if(forced)t+=`<br><span class="bad">No spot for ${forced.id} without ${h==='still'?'moving Nodes':'moving a hand-placed Node'}.</span>`;
+ if(h!=='again'&&k){const f=S.R.rearrange(s.cx,s,s.g),d=m.crossings-f.m.crossings;if(d>=3&&f.m.crossings<=m.crossings/2||forced)t+=`<br><span class="sug">Would suggest a Rearrange: ${f.m.crossings} crossings instead of ${m.crossings}.</span>`}
+ P[h].st.innerHTML=t}
+function go(k,anim){S.k=k;for(const h in WAYS)show(h,k,anim);ui()}
+async function redo(){const j=++job;$('#note').textContent='Working…';await tick();if(j!==job)return;solve();S.k=Math.min(S.k,P.room.all?P.room.all.length-1:0);go(S.k,false)}
+function btn(p,t,on,f){const b=document.createElement('button');b.textContent=t;if(on!==null)b.setAttribute('aria-pressed',on);b.onclick=f;p.append(b)}
+let tm;function play(){clearTimeout(tm);go(0);const n=()=>{if(S.k+1<P.room.all.length){go(S.k+1,true);tm=setTimeout(n,2100)}};tm=setTimeout(n,900)}
+function ui(){const keep=q=>{const n=$(q);while(n.children.length>1)n.lastChild.remove();return n};let p=keep('#sit');SITUATIONS.forEach(s=>btn(p,s.name,s===S.s,()=>{S.s=s;S.k=0;S.ins=false;clearTimeout(tm);redo()}));
+ p=keep('#steps');S.s.list(S.ins).forEach((g,i)=>btn(p,g.name,i===S.k,()=>{clearTimeout(tm);go(i,i===S.k+1)}));btn(p,'▶ Play',null,play);if(S.s.j)btn(p,'Early insert',S.ins,()=>{clearTimeout(tm);S.ins=!S.ins;S.k=Math.max(0,S.k+(S.ins?(S.k>=S.s.j?1:0):(S.k>=S.s.j?-1:0)));redo()});
+ p=keep('#eng');[['shoal','Shoal'],['tala','TALA']].forEach(([v,t])=>btn(p,t,v===S.engine,()=>{S.engine=v;redo()}));
+ p=keep('#ready');for(const k in READY)btn(p,READY[k][0],k===S.ready,()=>{S.ready=k;redo()});p=keep('#lim');for(const k in LIMIT)btn(p,LIMIT[k][0],k===S.lim,()=>{S.lim=k;redo()});$('#note').textContent=S.s.note}
+for(const h in WAYS){const s=document.createElement('section');s.innerHTML=`<header><h2>${WAYS[h][0]}</h2><span>${WAYS[h][1]}</span></header>`;P[h]={svg:el('svg',{role:'img','aria-label':WAYS[h][0]},s),st:document.createElement('div')};P[h].st.className='st';s.append(P[h].st);$('#panes').append(s)}
+load().then(()=>{const q=new URLSearchParams(location.hash.slice(1)+(window.START||''));if(q.get('s'))S.s=SITUATIONS.find(s=>s.id===q.get('s'));if(q.get('e'))S.engine=q.get('e');if(q.get('i'))S.ins=true;S.k=+(q.get('k')||0);return redo()});
+</script></body></html>
