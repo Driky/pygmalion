@@ -43,6 +43,10 @@ _Avoid_: Filter, shader
 The set of defaults and drawing rules that gives a **Scene** its appearance wherever its author made no style choice.
 _Avoid_: Theme, skin
 
+**Layout style**:
+The kind of arrangement automatic layout gives a **Diagram**, such as a strict flow in one direction or a compact drawing. One or more layout engines can provide the same style.
+_Avoid_: Layout mode, algorithm
+
 **Pinned**:
 Said of a **Node** that was placed by hand, so automatic layout leaves it where it is and works around it.
 _Avoid_: Locked, fixed
