@@ -259,10 +259,18 @@ function makeRoom(call, rules) {
     const cx = { engine, dir }, out = [], L = how === 'still' ? { limit: 0 } : {};
     list.forEach((g, i) => { if (re.get(g.name)) cx.engine = re.get(g.name) === true ? cx.engine : re.get(g.name); let s = i === 0 || how === 'again' || re.has(g.name) ? rearrange({ ...cx }, out[i - 1], g) : fit({ ...cx }, out[i - 1], g, { ...L, at: g.drag && Object.fromEntries(Object.entries(g.drag).map(([id, d]) => [id, [0, 1].map(k => out[i - 1].out.boxes[id][k] + d[k])])), pin: g.pin });
       if (i === 0 && g.hold) s.hand = { ...g.hold }; s.cx = { ...cx }; out.push(s); }); return out; }
+  // Plan ahead: one layout of every Node the Timeline will hold, each shown once it is present. Its space is kept free before that.
+  // Size changes, Container changes and drags are still fitted in by Make room.
+  function planned(list, engine, dir) { const cx = { engine, dir }, U = new Map(), E = new Map(); for (const g of list) { for (const n of g.nodes) if (!U.has(n.id)) U.set(n.id, n); else if (n.container && !U.get(n.id).container) U.set(n.id, { ...n, parent: U.get(n.id).parent }); for (const e of g.edges) if (!E.has(e.id)) E.set(e.id, e); }
+    const u = rearrange(cx, null, { nodes: [...U.values()], edges: [...E.values()] }), out = []; let pure = true;
+    list.forEach((g, i) => { const p = out[i - 1], hand = p?.hand || g.hold || {}; pure &&= !g.drag && g.nodes.every(n => { const q = U.get(n.id); return (q.parent ?? null) === (n.parent ?? null) && q.w === n.w && q.h === n.h; }); let s;
+      if (pure) { const only = (o, l) => Object.fromEntries(l.filter(x => o[x.id]).map(x => [x.id, o[x.id]])), b = only(u.out.boxes, g.nodes); s = { ...draw(cx, tree(g), g, { g, out: { ...u.out, boxes: b, routes: only(u.out.routes, g.edges), labels: only(u.out.labels, g.edges) } }, b), hand: { ...hand }, was: {}, notes: [] }; }
+      else s = fit({ ...cx }, p, g, { same: Object.fromEntries(g.nodes.filter(n => !p.out.boxes[n.id]).map(n => [n.id, u.out.boxes[n.id].slice(0, 2)])), at: g.drag && Object.fromEntries(Object.entries(g.drag).map(([id, d]) => [id, [0, 1].map(k => p.out.boxes[id][k] + d[k])])) });
+      s.cx = { ...cx }; out.push(s); }); return out; }
   function earlyInsert(base, j, withIt, how, re = new Map()) { const L = how === 'still' ? { limit: 0 } : {}, res = base.slice(0, j); let i = j - 1;
     if (how === 'again') { const o = []; withIt.forEach((g, q) => o.push(rearrange(base[0].cx, o[q - 1], g))); return o; }
     while (i < base.length) { let z = i; while (z + 1 < base.length && !re.has(base[z + 1].g.name)) z++; const b = base.slice(i, z + 1); res.push(...insertAll(b[0].cx, b, b.map((_, q) => withIt[i + q + 1]), L).map(s => ({ ...s, cx: b[0].cx }))); i = z + 1; } return res; }
-  return { fit, rearrange, timeline, earlyInsert, insertAll, judge, tree, length };
+  return { fit, rearrange, planned, timeline, earlyInsert, insertAll, judge, tree, length };
 }
 if (typeof module !== 'undefined') module.exports = { makeRoom, RULES }; else root.makeRoom = makeRoom;
 })(typeof window === 'undefined' ? globalThis : window);

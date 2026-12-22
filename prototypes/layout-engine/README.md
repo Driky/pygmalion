@@ -46,3 +46,4 @@ For [Make room: fitting a change into an Arrangement](https://github.com/Driky/p
 | `many-changes-2.js`, `.txt`, `ten-additions.js`, `.json` | 10 additions, compared with Keep still, Rearrange and the first versions |
 | `prices.txt` | The same with other prices for moving Nodes and other shift limits, on 12 orders |
 | `suggest.js`, `.txt` | When a fresh layout would be clearly better |
+| `plan-ahead.js`, `.txt` | One layout that knows every later Node, with Make room for edits made afterwards |
