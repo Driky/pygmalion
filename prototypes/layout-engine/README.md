@@ -1,0 +1,22 @@
+# PROTOTYPE: TALA or Shoal on real Diagrams
+
+Throwaway code for [Layout engine: TALA or Shoal on real Diagrams](https://github.com/Driky/pygmalion/issues/18). Never merge it.
+
+**Look at it**: open `tala-or-shoal.html` in a browser. Both engines run inside the page.
+
+**Rebuild it**: Rust 1.98.1 or newer with the `wasm32-unknown-unknown` target, then
+`cargo build --release && cargo build --release --lib --target wasm32-unknown-unknown && node bundle.js`.
+
+| File | What it holds |
+|---|---|
+| `scenes.js` | The six Diagrams, their steps, and the Node inserted early |
+| `src/tala.rs`, `src/shoal.rs` | One adapter per engine |
+| `src/hold.rs` | Our own placement of new Nodes around held ones, and port choice for Shoal's router |
+| `freq.js`, `freq.txt` | Every Node removed once and added back once |
+| `pins.js`, `pins.txt` | Every Node dragged once, then laid out again around the pin |
+| `early.js`, `early.txt` | How far the last step shifts after an early insert |
+| `worker.js` | How often TALA rearranges the reference Scene, over 20 seeds |
+| `d2.js`, `parity.js` | The same Diagrams through upstream D2, to check the Rust port and our adapter |
+
+`tala-or-shoal.html` contains compiled, unmodified `d2-rs-tala` 0.1.14 and `d2-rs-core` 0.1.14 (MPL-2.0, source on
+[crates.io](https://crates.io/crates/d2-rs-tala/0.1.14)) and `merman-layout-shoal` 0.13.1 (MIT OR Apache-2.0).

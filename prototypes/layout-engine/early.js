@@ -1,0 +1,9 @@
+// Step 6 of the reference Scene: insert early, then compare the LAST step before and after. How far did later moments shift?
+const { run } = require('./probe.js'); const { DIAGRAMS, story } = require('./scenes.js'); const rows = [];
+const union = l => { const u = { nodes: [], edges: [] }; for (const s of l) { for (const n of s.nodes) { const i = u.nodes.findIndex(x => x.id === n.id); i < 0 ? u.nodes.push(n) : u.nodes[i] = n; } for (const e of s.edges) u.edges.some(x => x.id === e.id) || u.edges.push(e); } return u; };
+for (const d of DIAGRAMS) for (const [engine, mode] of [['tala', 'fresh'], ['tala', 'close'], ['tala', 'place'], ['tala', 'once'], ['shoal', 'fresh'], ['shoal', 'close'], ['shoal', 'place'], ['shoal', 'once']]) {
+  const end = ins => { const l = story(d, ins); if (mode === 'once') { const u = union(l); const r = run({ engine, mode: 'fresh', dir: d.dir, seeds: [1, 2, 3], ...u }); return { nodes: u.nodes, edges: u.edges, out: r.out }; } let p = null, r; for (const g of l) { r = run({ engine, mode: p ? mode : 'fresh', dir: d.dir, seeds: [1, 2, 3], nodes: g.nodes, edges: g.edges, prev: p }); if (r.error) return null; p = { nodes: g.nodes, edges: g.edges, out: r.out }; } return p; };
+  const a = end(false), b = end(true); if (!a || !b) { rows.push({ d: d.id, engine, mode, moved: 'error' }); continue; }
+  const L = b.nodes.filter(n => !n.container && a.out.boxes[n.id]), med = v => [...v].sort((x, y) => x - y)[v.length >> 1], D = L.map(n => { const p = a.out.boxes[n.id], q = b.out.boxes[n.id]; return [q[0] - p[0], q[1] - p[1]]; }), s = [med(D.map(x => x[0])), med(D.map(x => x[1]))], o = D.map(x => Math.hypot(x[0] - s[0], x[1] - s[1]));
+  rows.push({ d: d.id, engine, mode, moved: o.filter(x => x > 8).length + '/' + o.length, mean: Math.round(o.reduce((x, y) => x + y, 0) / o.length) }); }
+console.table(rows);
