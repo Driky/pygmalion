@@ -20,3 +20,15 @@ Throwaway code for [Layout engine: TALA or Shoal on real Diagrams](https://githu
 
 `tala-or-shoal.html` contains compiled, unmodified `d2-rs-tala` 0.1.14 and `d2-rs-core` 0.1.14 (MPL-2.0, source on
 [crates.io](https://crates.io/crates/d2-rs-tala/0.1.14)) and `merman-layout-shoal` 0.13.1 (MIT OR Apache-2.0).
+
+## Layout over time
+
+For [How layout behaves when a Diagram changes over time](https://github.com/Driky/pygmalion/issues/11). Open `over-time.html`. Rebuild it with `python3 bundle-over-time.py`, which reuses the engines inside `tala-or-shoal.html`.
+
+| File | What it holds |
+|---|---|
+| `over-time.js` | Hold, make room and lay out again, plus how an early insert reaches saved later arrangements |
+| `over-time-numbers.js`, `.txt` | Movement and picture quality for each, on every Diagram |
+| `many-changes.js`, `.txt` | How the 30-Node picture gets worse over 10 additions. "Make room" crashes in 2 of 8 runs, left out of its averages |
+| `mixed-engines.js`, `.txt` | One engine before a new layout and another after it, with the early insert |
+| `morph.js` | Bends an Edge from one route to another without a snap |
