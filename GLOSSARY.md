@@ -44,7 +44,7 @@ The set of defaults and drawing rules that gives a **Scene** its appearance wher
 _Avoid_: Theme, skin
 
 **Layout style**:
-The kind of arrangement automatic layout gives a **Diagram**, such as a strict flow in one direction or a compact drawing. One or more layout engines can provide the same style.
+The kind of arrangement automatic layout gives a **Diagram**, such as directed, where everything runs one way, or compact. One or more layout engines can provide the same style.
 _Avoid_: Layout mode, algorithm
 
 **Pinned**:

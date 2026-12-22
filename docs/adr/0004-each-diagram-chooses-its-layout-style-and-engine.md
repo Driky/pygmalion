@@ -1,6 +1,6 @@
 # Each Diagram chooses its layout style and engine
 
-A Diagram has a layout style and the engine that provides it, shown together to the author, such as "Flow (Shoal)" or "Compact (TALA)". We chose this over a single engine because the two draw different pictures and neither is better everywhere: Shoal follows one direction, moves less when it lays out again and is about 100 times faster, while TALA is more compact and has fewer bends and crossings.
+A Diagram has a layout style and the engine that provides it, shown together to the author, such as "Directed (Shoal)" or "Compact (TALA)". We chose this over a single engine because the two draw different pictures and neither is better everywhere: Shoal follows one direction, moves less when it lays out again and is about 100 times faster, while TALA is more compact and has fewer bends and crossings.
 
 ## Considered Options
 
