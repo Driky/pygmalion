@@ -1,0 +1,54 @@
+[
+ {
+  "engine": "tala",
+  "how": "Keep still",
+  "x0": 0.4,
+  "x": 6.7,
+  "a0": 1.26,
+  "a": 1.46,
+  "mv": 0,
+  "px": 0,
+  "max": 0,
+  "order": 0,
+  "bad": "10 of 20"
+ },
+ {
+  "engine": "tala",
+  "how": "Make room",
+  "x0": 0.4,
+  "x": 4.8,
+  "a0": 1.26,
+  "a": 1.48,
+  "mv": 2.2,
+  "px": 51,
+  "max": 132,
+  "order": 0,
+  "bad": "0 of 20"
+ },
+ {
+  "engine": "tala",
+  "how": "Rearrange",
+  "x0": 0.4,
+  "x": 0,
+  "a0": 1.26,
+  "a": 2.58,
+  "mv": 17.3,
+  "px": 443,
+  "max": 2594,
+  "order": 38.5,
+  "bad": "0 of 20"
+ },
+ {
+  "engine": "tala",
+  "how": "Plan ahead",
+  "x0": 0.4,
+  "x": 3,
+  "a0": 0.81,
+  "a": 1.16,
+  "mv": 1.5,
+  "px": 87,
+  "max": 212,
+  "order": 0.3,
+  "bad": "0 of 20"
+ }
+]

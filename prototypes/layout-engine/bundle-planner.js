@@ -1,0 +1,6 @@
+// PROTOTYPE. node bundle-planner.js: writes planner.html, reusing the engines inside tala-or-shoal.html.
+const fs = require('fs'), rd = f => fs.readFileSync(__dirname + '/' + f, 'utf8'), wasm = rd('tala-or-shoal.html').match(/id="wasm"[^>]*>([^<]*)</)[1], head = ['Crossings, start', 'Crossings, end', 'Area at start, Mpx', 'Area at end, Mpx', 'Nodes moved per addition', 'Average move, px', 'Longest move, px', 'Broken'];
+const table = ['tala', 'shoal'].map(e => `<table><thead><tr><th scope="col">${e === 'tala' ? 'TALA' : 'Shoal'}</th>${head.map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${JSON.parse(rd(`ten-planned-${e}.json`)).map(r => `<tr${r.how === 'Plan ahead' ? ' class="me"' : ''}><td>${r.how}</td>${[r.x0, r.x, r.a0, r.a, r.mv, r.px, r.max.toLocaleString('en'), r.bad].map(v => `<td>${v}</td>`).join('')}</tr>`).join('')}</tbody></table>`).join('');
+const plans = rd('plans.json');
+const js = `const PLANS=${plans};\n` + ['scenes.js', 'morph.js', 'make-room.js', 'plan.js', 'situations.js'].map(rd).join('\n').replace(/if \(typeof module[^\n]*DIAGRAMS[^\n]*/, '');
+fs.writeFileSync(__dirname + '/planner.html', rd('planner-page.html').replace('/*TABLE*/', () => table).replace('/*SCENES*/', () => js).replace('/*WASM*/', () => wasm));

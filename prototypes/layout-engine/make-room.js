@@ -270,7 +270,7 @@ function makeRoom(call, rules) {
   function earlyInsert(base, j, withIt, how, re = new Map()) { const L = how === 'still' ? { limit: 0 } : {}, res = base.slice(0, j); let i = j - 1;
     if (how === 'again') { const o = []; withIt.forEach((g, q) => o.push(rearrange(base[0].cx, o[q - 1], g))); return o; }
     while (i < base.length) { let z = i; while (z + 1 < base.length && !re.has(base[z + 1].g.name)) z++; const b = base.slice(i, z + 1); res.push(...insertAll(b[0].cx, b, b.map((_, q) => withIt[i + q + 1]), L).map(s => ({ ...s, cx: b[0].cx }))); i = z + 1; } return res; }
-  return { fit, rearrange, planned, timeline, earlyInsert, insertAll, judge, tree, length };
+  return { crosses, segHit, overBox: over, stretch, sketch, draw, fit, rearrange, planned, timeline, earlyInsert, insertAll, judge, tree, length };
 }
 if (typeof module !== 'undefined') module.exports = { makeRoom, RULES }; else root.makeRoom = makeRoom;
 })(typeof window === 'undefined' ? globalThis : window);

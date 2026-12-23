@@ -1,0 +1,54 @@
+[
+ {
+  "engine": "shoal",
+  "how": "Keep still",
+  "x0": 0.3,
+  "x": 8.7,
+  "a0": 1.09,
+  "a": 1.36,
+  "mv": 0,
+  "px": 0,
+  "max": 0,
+  "order": 0,
+  "bad": "7 of 20"
+ },
+ {
+  "engine": "shoal",
+  "how": "Make room",
+  "x0": 0.3,
+  "x": 6.7,
+  "a0": 1.09,
+  "a": 1.36,
+  "mv": 2.1,
+  "px": 53,
+  "max": 157,
+  "order": 0,
+  "bad": "0 of 20"
+ },
+ {
+  "engine": "shoal",
+  "how": "Rearrange",
+  "x0": 0.3,
+  "x": 8,
+  "a0": 1.09,
+  "a": 2.12,
+  "mv": 13.8,
+  "px": 163,
+  "max": 1882,
+  "order": 14.9,
+  "bad": "0 of 20"
+ },
+ {
+  "engine": "shoal",
+  "how": "Plan ahead",
+  "x0": 0.9,
+  "x": 6.3,
+  "a0": 0.8,
+  "a": 1.21,
+  "mv": 1.2,
+  "px": 87,
+  "max": 208,
+  "order": 0.1,
+  "bad": "0 of 20"
+ }
+]

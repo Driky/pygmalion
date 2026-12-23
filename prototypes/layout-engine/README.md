@@ -47,3 +47,13 @@ For [Make room: fitting a change into an Arrangement](https://github.com/Driky/p
 | `prices.txt` | The same with other prices for moving Nodes and other shift limits, on 12 orders |
 | `suggest.js`, `.txt` | When a fresh layout would be clearly better |
 | `plan-ahead.js`, `.txt` | One layout that knows every later Node, with Make room for edits made afterwards |
+
+### Planning ahead
+
+Open `planner.html`: one pane, every mode, and an editor to show what you expect. Rebuild it with `node precompute-plans.js && node bundle-planner.js`.
+
+| File | What it holds |
+|---|---|
+| `plan.js` | Second version of planning ahead: every step is compact and uses the arrangement of the last one. Also the finishing pass on Edges |
+| `precompute-plans.js`, `plans.json` | The plans shown on the page, since planning takes up to 45 s at 30 Nodes |
+| `ten-planned.js`, `ten-planned-join.js`, `ten-planned-*.json` | 10 additions in every mode, all with the same Edge pass |
