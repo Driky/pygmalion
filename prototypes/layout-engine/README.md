@@ -55,5 +55,14 @@ Open `planner.html`: one pane, every mode, and an editor to show what you expect
 | File | What it holds |
 |---|---|
 | `plan.js` | Second version of planning ahead: every step is compact and uses the arrangement of the last one. Also the finishing pass on Edges |
-| `precompute-plans.js`, `plans.json` | The plans shown on the page, since planning takes up to 45 s at 30 Nodes |
+| `precompute-plans.js`, `plans.json` | The plans shown on the page, since planning takes up to 119 s at 30 Nodes |
 | `ten-planned.js`, `ten-planned-join.js`, `ten-planned-*.json` | 10 additions in every mode, all with the same Edge pass |
+| `user-version-ten.json` | The first version corrected by hand, on the earlier order of additions |
+| `early-moves.js` | How many Nodes move at each step of the stored plans |
+
+What the hand-corrected version taught:
+
+- Nothing moves before the step that needs it. A second pass, forwards, makes sure of that.
+- An Edge ends in the middle of a side unless something is in the way.
+- An Edge pays for crossing a Container that neither end belongs to.
+- A Node with no Edge yet floats around. That is up to the story, so the test sequence changed and the layout did not.

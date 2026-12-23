@@ -1,4 +1,4 @@
-// PROTOTYPE. The planner takes up to 45 s at 30 Nodes, so the page holds its results. node precompute-plans.js
+// PROTOTYPE. The planner takes up to 119 s at 30 Nodes, so the page holds its results. node precompute-plans.js
 const { fork } = require('child_process'), fs = require('fs'), vm = require('vm'), c = vm.createContext({ console, JSON }); vm.runInContext(['scenes.js', 'situations.js'].map(f => fs.readFileSync(__dirname + '/' + f, 'utf8')).join('\n') + ';this.S=SITUATIONS', c);
 if (process.argv[2]) { const { call } = require('./engine.js'), R = require('./make-room.js').makeRoom(call), Q = require('./plan.js').makePlan(call, R), [id, e] = process.argv[2].split('|'), s = c.S.find(s => s.id === id), rd = (k, v) => typeof v === 'number' ? Math.round(v * 10) / 10 : v;
   process.send({ k: process.argv[2], a: JSON.parse(JSON.stringify(Q.plan(s.list(false), e, s.dir).map(x => ({ out: { boxes: x.out.boxes, routes: x.out.routes, labels: x.out.labels }, m: x.m, hand: x.hand, was: {}, notes: x.notes, cx: x.cx })), rd)) }, () => process.exit()); }
