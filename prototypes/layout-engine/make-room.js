@@ -257,7 +257,7 @@ function makeRoom(call, rules) {
   // Every moment of a Timeline. A step may carry `at` (put by hand), `pin`. `re` maps step names to a Rearrange (and its engine).
   function timeline(list, engine, dir, how, re = new Map()) {
     const cx = { engine, dir }, out = [], L = how === 'still' ? { limit: 0 } : {};
-    list.forEach((g, i) => { if (re.get(g.name)) cx.engine = re.get(g.name) === true ? cx.engine : re.get(g.name); let s = i === 0 || how === 'again' || re.has(g.name) ? rearrange({ ...cx }, out[i - 1], g) : fit({ ...cx }, out[i - 1], g, { ...L, at: g.drag && Object.fromEntries(Object.entries(g.drag).map(([id, d]) => [id, [0, 1].map(k => out[i - 1].out.boxes[id][k] + d[k])])), pin: g.pin });
+    list.forEach((g, i) => { if (re.get(g.name)) cx.engine = re.get(g.name) === true ? cx.engine : re.get(g.name); let s = i === 0 || how === 'again' || re.has(g.name) ? rearrange({ ...cx }, out[i - 1], g) : fit({ ...cx }, out[i - 1], g, { ...L, ...(g.still ? { limit: 0 } : {}), at: g.drag && Object.fromEntries(Object.entries(g.drag).map(([id, d]) => [id, [0, 1].map(k => out[i - 1].out.boxes[id][k] + d[k])])), pin: g.pin });
       if (i === 0 && g.hold) s.hand = { ...g.hold }; s.cx = { ...cx }; out.push(s); }); return out; }
   // Plan ahead: one layout of every Node the Timeline will hold, each shown once it is present. Its space is kept free before that.
   // Size changes, Container changes and drags are still fitted in by Make room.

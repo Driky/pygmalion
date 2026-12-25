@@ -1,0 +1,26 @@
+ref tala         crossings per step, together 0 0 0 | alone 0 0 0 | Edge length together/alone 1.07 | area 1.24
+ref shoal        crossings per step, together 0 0 0 | alone 0 0 0 | Edge length together/alone 0.99 | area 0.87
+ref30 tala       crossings per step, together 0 1 1 | alone 0 0 0 | Edge length together/alone 1.01 | area 0.98
+ref30 shoal      crossings per step, together 1 1 1 | alone 0 0 1 | Edge length together/alone 1.09 | area 0.99
+remove tala      crossings per step, together 0 0 0 0 0 | alone 0 0 0 0 0 | Edge length together/alone 1.02 | area 1.01
+remove shoal     crossings per step, together 1 0 0 0 1 | alone 1 0 2 0 0 | Edge length together/alone 1.01 | area 0.95
+container tala   crossings per step, together 1 2 1 1 1 | alone 0 1 0 0 0 | Edge length together/alone 1.28 | area 1.33
+container shoal  crossings per step, together 1 1 0 0 0 | alone 1 2 2 0 3 | Edge length together/alone 1.28 | area 1.21
+size tala        crossings per step, together 1 1 1 1 1 | alone 0 1 1 0 1 | Edge length together/alone 1.12 | area 1.31
+size shoal       crossings per step, together 1 1 1 1 1 | alone 1 0 1 1 1 | Edge length together/alone 1.06 | area 1.20
+still tala       crossings per step, together 1 1 1 2 2 | alone 0 2 2 2 1 | Edge length together/alone 1.15 | area 1.07
+still shoal      crossings per step, together 2 2 1 1 1 | alone 1 1 0 1 1 | Edge length together/alone 1.08 | area 1.30
+split tala       crossings per step, together 1 0 0 3 | alone 0 0 0 1 | Edge length together/alone 1.12 | area 1.41
+split shoal      crossings per step, together 1 0 0 1 | alone 1 0 0 3 | Edge length together/alone 1.40 | area 1.16
+split6 tala      crossings per step, together 0 0 0 0 | alone 0 0 0 0 | Edge length together/alone 1.27 | area 1.12
+split6 shoal     crossings per step, together 0 0 0 0 | alone 0 0 0 0 | Edge length together/alone 1.33 | area 1.09
+ten tala         crossings per step, together 0 0 0 1 1 1 1 1 1 1 1 | alone 0 0 0 1 0 0 1 1 0 0 0 | Edge length together/alone 1.17 | area 1.45
+ten shoal        crossings per step, together 0 0 1 2 2 2 2 2 2 2 2 | alone 0 0 0 1 1 1 0 0 0 1 1 | Edge length together/alone 1.21 | area 1.17
+vpc tala         crossings per step, together 0 0 0 | alone 0 0 0 | Edge length together/alone 1.03 | area 1.30
+vpc shoal        crossings per step, together 0 0 0 | alone 0 0 0 | Edge length together/alone 0.98 | area 1.00
+ci tala          crossings per step, together 0 0 0 | alone 0 0 0 | Edge length together/alone 1.20 | area 1.08
+ci shoal         crossings per step, together 0 0 0 | alone 0 0 0 | Edge length together/alone 1.05 | area 1.12
+events tala      crossings per step, together 0 0 0 | alone 0 0 0 | Edge length together/alone 1.03 | area 1.08
+events shoal     crossings per step, together 0 0 0 | alone 0 0 0 | Edge length together/alone 1.20 | area 1.39
+free tala        crossings per step, together 0 0 0 | alone 0 0 0 | Edge length together/alone 0.97 | area 1.09
+free shoal       crossings per step, together 0 0 0 | alone 0 0 0 | Edge length together/alone 0.90 | area 0.99

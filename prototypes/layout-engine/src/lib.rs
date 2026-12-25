@@ -5,6 +5,8 @@ use std::collections::BTreeMap;
 
 pub mod hold;
 pub mod metrics;
+pub mod plan;
+pub mod wire;
 pub mod shoal;
 pub mod tala;
 
@@ -113,6 +115,11 @@ fn dispatch(req: &Req) -> Result<Out, String> {
 
 pub fn answer(input: &str) -> String {
     let v = (|| -> Result<serde_json::Value, String> {
+        if input.starts_with("{\"plan\":") {
+            #[derive(Deserialize)] struct W { plan: plan::PlanReq }
+            let w: W = serde_json::from_str(input).map_err(|e| e.to_string())?;
+            return serde_json::to_value(plan::plan(&w.plan)?).map_err(|e| e.to_string());
+        }
         let req: Req = serde_json::from_str(input).map_err(|e| e.to_string())?;
         let out = run(&req)?;
         let m = metrics::measure(&req, &out);

@@ -1,0 +1,4 @@
+120 Timelines, 960 steps, 250 Keep still, 1673 checks of a hand-placed Node. Median 168 ms, longest 2981 ms
+overlap, with Nodes put by hand: 2 
+    27 ref30 tala 6 5 drag stripe/email
+    27 ref30 tala 7 6 size stripe/email

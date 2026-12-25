@@ -74,3 +74,27 @@ What the second one adds, not built yet:
 - Nodes that hang off the same Container stack on one side: `stripe`, `sms`, `email`.
 - Parallel lines and line ends need more space between them, even at the price of one crossing.
 - The motion was kept as planned: the same Nodes move at every step, plus `stripe` in the last one.
+
+## Recompute: planning an Arrangement
+
+For [Planning an Arrangement: one Recompute for all its steps](https://github.com/Driky/pygmalion/issues/26). Open `recompute.html`: it runs the real planner in Web Workers. Rebuild it with
+`cargo build --release && cargo build --release --lib --target wasm32-unknown-unknown && node bench.js && node bundle-recompute.js`.
+
+| File | What it holds |
+|---|---|
+| `src/plan.rs` | The planner in Rust: full picture, backward pass, forward pass, order of Nodes, Keep still, hand-placed Nodes |
+| `src/wire.rs` | Draws the Edges of one step, without an engine |
+| `recompute.js` | Turns steps into a request, for Node and for the page |
+| `bench.js`, `recompute.txt`, `ten-recompute.json` | Every situation and the 20 random orders, both engines |
+| `alone.js`, `alone.txt` | The price of planning together: each step in its plan against the same step planned alone |
+| `splits.js` | What it saves to rearrange a part at a big structural change |
+| `fuzz-recompute.js`, `.txt` | 120 random Timelines checked against the rules |
+| `where-time-goes.js` | Where the JavaScript planner spent its time |
+| `sheet.js`, `one.js` | Draw every step of a situation on one sheet, and write one request |
+
+How it covers what the first planner could not:
+
+- A Node that changes Container or is put somewhere by hand is a new occurrence from that step on. The full picture holds both.
+- The full picture uses each Node's largest size. Every step then uses its own.
+- Steps joined by Keep still share one picture, so the room is there in advance.
+- Placed and Pinned Nodes never move. Everything else is planned around them.

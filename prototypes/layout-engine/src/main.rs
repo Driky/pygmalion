@@ -1,2 +1,3 @@
-use std::io::Read;
-fn main() { let mut s = String::new(); std::io::stdin().read_to_string(&mut s).unwrap(); println!("{}", layout_prototype::answer(&s)); }
+use std::io::BufRead;
+// one JSON request per line, one answer per line
+fn main() { for l in std::io::stdin().lock().lines() { println!("{}", layout_prototype::answer(&l.unwrap())); } }

@@ -1,0 +1,8 @@
+// PROTOTYPE. node where-time-goes.js [situation] [engine]: where the JavaScript planner spends its time. Counters are added to a copy of plan.js.
+const fs = require('fs'), vm = require('vm'), c = vm.createContext({ console, JSON }); vm.runInContext(['scenes.js', 'situations.js'].map(f => fs.readFileSync(__dirname + '/' + f, 'utf8')).join('\n') + ';this.S=SITUATIONS', c);
+const { call, stat } = require('./engine.js'), R = require('./make-room.js').makeRoom(call), [id = 'ten', e = 'tala'] = process.argv.slice(2);
+globalThis.C = { tidy: 0, tidyMs: 0, energy: 0, polish: 0, polishMs: 0, wire: 0, wireMs: 0, relocMs: 0, buildMs: 0, builds: 0 };
+let src = fs.readFileSync(__dirname + '/plan.js', 'utf8').replace('const energy = () => { fill();', 'const energy = () => { C.energy++; fill();');
+for (const f of ['tidy', 'polish', 'wire', 'relocate', 'build']) src = src.replace(`function ${f}(`, `function ${f}(...a) { const t0 = performance.now(); try { return ${f}_(...a); } finally { C.${f}Ms = (C.${f}Ms || 0) + performance.now() - t0; C.${f} = (C.${f} || 0) + 1; } }\n  function ${f}_(`);
+const m = { exports: {} }; new Function('module', src)(m); const s = c.S.find(s => s.id === id), t0 = performance.now(); m.exports.makePlan(call, R).plan(s.list(false), e, s.dir); const all = performance.now() - t0;
+const ms = v => (v / 1000).toFixed(1) + ' s'; console.log(id, e, 'total', ms(all), '| relocate', ms(C.relocateMs), 'x' + C.relocate, '| build', ms(C.buildMs), 'x' + C.build, '| tidy (in both)', ms(C.tidyMs), 'x' + C.tidy, 'energy calls', C.energy, '| Edge pass', ms(C.polishMs), 'x' + C.polish, '| engine', ms(stat.ms), 'x' + stat.n);
