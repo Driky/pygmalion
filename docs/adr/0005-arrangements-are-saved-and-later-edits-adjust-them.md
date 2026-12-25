@@ -9,7 +9,6 @@ The better picture comes from a Recompute, which the author or an agent asks for
 - **Lay out again after every change.** The best picture at each moment, but playback is restless and an early edit reaches every later moment.
 - **One layout for the whole Timeline.** Nothing moves during playback, but an early insert still moved all 27 Nodes with TALA.
 - **Never lay out again.** Nothing moves, but the picture gets worse with each change: with Shoal, 10 additions gave 23.5 crossings on average against 14.
-
 - **Keep still as the default instead of Make room.** Nothing moves while editing, but with TALA 10 of 20 runs of 10 additions ended with overlaps or an Edge through a Node, against none for Make room.
 - **Plan again after every edit.** The best picture without asking, but steps the author has already checked would change on their own.
 
