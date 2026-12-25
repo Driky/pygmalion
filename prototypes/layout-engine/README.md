@@ -58,6 +58,7 @@ Open `planner.html`: one pane, every mode, and an editor to show what you expect
 | `precompute-plans.js`, `plans.json` | The plans shown on the page, since planning takes up to 119 s at 30 Nodes |
 | `ten-planned.js`, `ten-planned-join.js`, `ten-planned-*.json` | 10 additions in every mode, all with the same Edge pass |
 | `user-version-ten.json` | The first version corrected by hand, on the earlier order of additions |
+| `user-version-ten-2.json` | The second version corrected by hand, on the present order of additions. The target for the next planner |
 | `early-moves.js` | How many Nodes move at each step of the stored plans |
 
 What the hand-corrected version taught:
@@ -66,3 +67,10 @@ What the hand-corrected version taught:
 - An Edge ends in the middle of a side unless something is in the way.
 - An Edge pays for crossing a Container that neither end belongs to.
 - A Node with no Edge yet floats around. That is up to the story, so the test sequence changed and the layout did not.
+
+What the second one adds, not built yet:
+
+- Side-by-side Containers line up: Observability moves up level with the first row of Services.
+- Nodes that hang off the same Container stack on one side: `stripe`, `sms`, `email`.
+- Parallel lines and line ends need more space between them, even at the price of one crossing.
+- The motion was kept as planned: the same Nodes move at every step, plus `stripe` in the last one.
