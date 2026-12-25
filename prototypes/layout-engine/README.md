@@ -88,6 +88,7 @@ For [Planning an Arrangement: one Recompute for all its steps](https://github.co
 | `bench.js`, `recompute.txt`, `ten-recompute.json` | Every situation and the 20 random orders, both engines |
 | `alone.js`, `alone.txt` | The price of planning together: each step in its plan against the same step planned alone |
 | `splits.js` | What it saves to rearrange a part at a big structural change |
+| `cut.js`, `cut.txt` | What a Rearrange would gain at each step: the plan split there, against one plan for all steps |
 | `fuzz-recompute.js`, `.txt` | 120 random Timelines checked against the rules |
 | `where-time-goes.js` | Where the JavaScript planner spent its time |
 | `sheet.js`, `one.js` | Draw every step of a situation on one sheet, and write one request |
@@ -98,4 +99,3 @@ How it covers what the first planner could not:
 - The full picture uses each Node's largest size. Every step then uses its own.
 - Steps joined by Keep still share one picture, so the room is there in advance.
 - Placed and Pinned Nodes never move. Everything else is planned around them.
-| `cut.js`, `cut.txt` | What a Rearrange would gain at each step: the plan split there, against one plan for all steps |
