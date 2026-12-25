@@ -64,7 +64,7 @@ To fit a change into the current **Arrangement** without moving any **Node** alr
 _Avoid_: Hold, freeze
 
 **Recompute**:
-To lay out an existing **Arrangement** again, leaving every other one as it is.
+To lay out an existing **Arrangement** again, planning all its steps together and leaving every other one as it is.
 _Avoid_: Refresh, rebuild
 
 **Placed**:
