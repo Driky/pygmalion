@@ -1,0 +1,42 @@
+ref tala         one plan: crossings 0 0 0 | split at 1: x 0>0 len 94% | 2: x 0>0 len 94%
+ref30 tala       one plan: crossings 0 1 1 | split at 1: x 2>0 len 106% | 2: x 2>2 len 101%
+remove tala      one plan: crossings 0 0 0 0 0 | split at 1: x 0>0 len 112% | 2: x 0>2 len 107% | 3: x 0>1 len 99% | 4: x 0>0 len 103%
+container tala   one plan: crossings 1 2 1 1 1 | split at 1: x 6>0 len 80% | 2: x 6>2 len 82% | 3: x 6>3 len 79% | 4: x 6>0 len 95%
+size tala        one plan: crossings 1 1 1 1 1 | split at 1: x 5>3 len 99% | 2: x 5>7 len 92% | 3: x 5>2 len 100% | 4: x 5>1 len 89%
+split tala       one plan: crossings 1 0 0 3 | split at 1: x 4>5 len 100% | 2: x 4>5 len 95% | 3: x 4>1 len 105%
+rebuild tala     one plan: crossings 4 3 2 0 0 | split at 1: x 9>7 len 86% | 2: x 9>3 len 77% | 3: x 9>8 len 85% | 4: x 9>10 len 94%
+split6 tala      one plan: crossings 0 0 0 0 | split at 1: x 0>0 len 82% | 2: x 0>0 len 84% | 3: x 0>0 len 96%
+ten tala         one plan: crossings 0 0 0 1 1 1 1 1 1 1 1 | split at 1: x 8>13 len 79% | 2: x 8>0 len 99% | 3: x 8>8 len 86% | 4: x 8>8 len 87% | 5: x 8>10 len 88% | 6: x 8>3 len 89% | 7: x 8>4 len 90% | 8: x 8>2 len 89% | 9: x 8>0 len 94% | 10: x 8>5 len 94%
+vpc tala         one plan: crossings 0 0 0 | split at 1: x 0>0 len 97% | 2: x 0>0 len 97%
+ci tala          one plan: crossings 0 0 0 | split at 1: x 0>0 len 89% | 2: x 0>0 len 80%
+events tala      one plan: crossings 0 0 0 | split at 1: x 0>0 len 100% | 2: x 0>0 len 98%
+free tala        one plan: crossings 0 0 0 | split at 1: x 0>0 len 102% | 2: x 0>0 len 104%
+ref shoal        one plan: crossings 0 0 0 | split at 1: x 0>0 len 101% | 2: x 0>0 len 102%
+ref30 shoal      one plan: crossings 1 1 1 | split at 1: x 3>0 len 93% | 2: x 3>2 len 91%
+remove shoal     one plan: crossings 1 0 0 0 1 | split at 1: x 2>2 len 110% | 2: x 2>4 len 106% | 3: x 2>0 len 106% | 4: x 2>2 len 110%
+container shoal  one plan: crossings 1 1 0 0 0 | split at 1: x 2>5 len 87% | 2: x 2>2 len 81% | 3: x 2>11 len 91% | 4: x 2>3 len 89%
+size shoal       one plan: crossings 1 1 1 1 1 | split at 1: x 5>5 len 95% | 2: x 5>3 len 99% | 3: x 5>1 len 95% | 4: x 5>1 len 108%
+split shoal      one plan: crossings 1 0 0 1 | split at 1: x 2>2 len 84% | 2: x 2>5 len 82% | 3: x 2>6 len 86%
+rebuild shoal    one plan: crossings 1 1 3 2 4 | split at 1: x 11>12 len 90% | 2: x 11>7 len 74% | 3: x 11>7 len 81% | 4: x 11>12 len 90%
+split6 shoal     one plan: crossings 0 0 0 0 | split at 1: x 0>0 len 90% | 2: x 0>0 len 81% | 3: x 0>0 len 103%
+ten shoal        one plan: crossings 0 0 1 2 2 2 2 2 2 2 2 | split at 1: x 17>8 len 97% | 2: x 17>9 len 96% | 3: x 17>1 len 95% | 4: x 17>8 len 92% | 5: x 17>2 len 93% | 6: x 17>1 len 94% | 7: x 17>4 len 95% | 8: x 17>0 len 100% | 9: x 17>0 len 107% | 10: x 17>16 len 95%
+vpc shoal        one plan: crossings 0 0 0 | split at 1: x 0>0 len 106% | 2: x 0>0 len 102%
+ci shoal         one plan: crossings 0 0 0 | split at 1: x 0>0 len 106% | 2: x 0>0 len 93%
+events shoal     one plan: crossings 0 0 0 | split at 1: x 0>0 len 90% | 2: x 0>0 len 90%
+free shoal       one plan: crossings 0 0 0 | split at 1: x 0>0 len 102% | 2: x 0>0 len 108%
+order 0 tala     one plan: crossings 0 0 0 0 0 0 0 0 0 0 0 | split at 1: x 0>0 len 102% | 2: x 0>3 len 104% | 3: x 0>0 len 100% | 4: x 0>1 len 97% | 5: x 0>0 len 87% | 6: x 0>0 len 90% | 7: x 0>0 len 90% | 8: x 0>1 len 87% | 9: x 0>3 len 89% | 10: x 0>0 len 93%
+order 1 tala     one plan: crossings 0 0 0 0 0 0 0 0 0 2 2 | split at 1: x 4>10 len 106% | 2: x 4>2 len 103% | 3: x 4>3 len 116% | 4: x 4>3 len 95% | 5: x 4>2 len 97% | 6: x 4>2 len 99% | 7: x 4>0 len 101% | 8: x 4>5 len 110% | 9: x 4>6 len 103% | 10: x 4>2 len 118%
+order 2 tala     one plan: crossings 0 0 0 0 0 0 0 0 1 1 1 | split at 1: x 3>8 len 94% | 2: x 3>7 len 92% | 3: x 3>2 len 93% | 4: x 3>1 len 91% | 5: x 3>2 len 94% | 6: x 3>7 len 91% | 7: x 3>2 len 95% | 8: x 3>1 len 94% | 9: x 3>6 len 84% | 10: x 3>1 len 87%
+order 3 tala     one plan: crossings 1 1 1 1 1 1 1 1 0 0 0 | split at 1: x 8>7 len 103% | 2: x 8>0 len 88% | 3: x 8>0 len 92% | 4: x 8>0 len 90% | 5: x 8>0 len 89% | 6: x 8>3 len 92% | 7: x 8>2 len 85% | 8: x 8>0 len 79% | 9: x 8>1 len 90% | 10: x 8>4 len 95%
+order 4 tala     one plan: crossings 0 0 0 0 0 0 0 0 0 0 0 | split at 1: x 0>0 len 96% | 2: x 0>8 len 93% | 3: x 0>8 len 90% | 4: x 0>1 len 87% | 5: x 0>0 len 95% | 6: x 0>4 len 92% | 7: x 0>5 len 89% | 8: x 0>6 len 97% | 9: x 0>5 len 90% | 10: x 0>13 len 89%
+order 5 tala     one plan: crossings 1 1 1 1 1 1 1 1 1 1 1 | split at 1: x 11>10 len 101% | 2: x 11>9 len 98% | 3: x 11>8 len 101% | 4: x 11>7 len 100% | 5: x 11>0 len 108% | 6: x 11>0 len 113% | 7: x 11>9 len 101% | 8: x 11>0 len 103% | 9: x 11>11 len 105% | 10: x 11>0 len 102%
+order 6 tala     one plan: crossings 0 0 0 0 0 1 1 1 1 1 1 | split at 1: x 6>6 len 106% | 2: x 6>7 len 98% | 3: x 6>8 len 93% | 4: x 6>10 len 94% | 5: x 6>0 len 97% | 6: x 6>6 len 97% | 7: x 6>0 len 98% | 8: x 6>3 len 93% | 9: x 6>4 len 93% | 10: x 6>0 len 88%
+order 7 tala     one plan: crossings 0 0 0 0 0 0 0 0 0 0 0 | split at 1: x 0>6 len 93% | 2: x 0>2 len 85% | 3: x 0>0 len 89% | 4: x 0>7 len 85% | 5: x 0>2 len 83% | 6: x 0>2 len 82% | 7: x 0>2 len 85% | 8: x 0>7 len 84% | 9: x 0>9 len 84% | 10: x 0>1 len 94%
+order 0 shoal    one plan: crossings 0 0 0 0 0 0 0 0 0 0 0 | split at 1: x 0>0 len 93% | 2: x 0>3 len 105% | 3: x 0>7 len 88% | 4: x 0>1 len 91% | 5: x 0>0 len 92% | 6: x 0>1 len 90% | 7: x 0>0 len 91% | 8: x 0>3 len 88% | 9: x 0>0 len 84% | 10: x 0>1 len 88%
+order 1 shoal    one plan: crossings 0 0 0 0 0 0 0 0 0 1 1 | split at 1: x 2>2 len 89% | 2: x 2>0 len 92% | 3: x 2>4 len 89% | 4: x 2>3 len 81% | 5: x 2>4 len 83% | 6: x 2>4 len 87% | 7: x 2>0 len 89% | 8: x 2>6 len 82% | 9: x 2>5 len 88% | 10: x 2>1 len 94%
+order 2 shoal    one plan: crossings 0 0 0 0 0 0 0 0 0 1 0 | split at 1: x 1>4 len 107% | 2: x 1>14 len 115% | 3: x 1>4 len 101% | 4: x 1>0 len 104% | 5: x 1>0 len 102% | 6: x 1>3 len 94% | 7: x 1>4 len 88% | 8: x 1>3 len 97% | 9: x 1>0 len 96% | 10: x 1>1 len 106%
+order 3 shoal    one plan: crossings 0 0 0 0 0 0 0 0 0 0 0 | split at 1: x 0>2 len 115% | 2: x 0>2 len 94% | 3: x 0>1 len 101% | 4: x 0>4 len 103% | 5: x 0>7 len 101% | 6: x 0>11 len 92% | 7: x 0>5 len 100% | 8: x 0>8 len 85% | 9: x 0>1 len 96% | 10: x 0>3 len 91%
+order 4 shoal    one plan: crossings 0 0 0 0 0 0 0 0 0 0 0 | split at 1: x 0>0 len 90% | 2: x 0>0 len 83% | 3: x 0>7 len 95% | 4: x 0>8 len 94% | 5: x 0>6 len 86% | 6: x 0>6 len 98% | 7: x 0>0 len 102% | 8: x 0>0 len 95% | 9: x 0>7 len 110% | 10: x 0>14 len 94%
+order 5 shoal    one plan: crossings 1 1 1 1 1 1 1 1 1 1 0 | split at 1: x 10>11 len 104% | 2: x 10>6 len 98% | 3: x 10>9 len 113% | 4: x 10>4 len 103% | 5: x 10>0 len 105% | 6: x 10>6 len 96% | 7: x 10>8 len 98% | 8: x 10>13 len 97% | 9: x 10>12 len 91% | 10: x 10>11 len 102%
+order 6 shoal    one plan: crossings 0 0 0 0 0 0 0 0 0 0 0 | split at 1: x 0>6 len 101% | 2: x 0>0 len 87% | 3: x 0>6 len 93% | 4: x 0>0 len 96% | 5: x 0>10 len 103% | 6: x 0>6 len 98% | 7: x 0>0 len 95% | 8: x 0>6 len 99% | 9: x 0>1 len 95% | 10: x 0>5 len 96%
+order 7 shoal    one plan: crossings 0 0 0 0 0 0 0 0 0 0 0 | split at 1: x 0>0 len 111% | 2: x 0>3 len 109% | 3: x 0>0 len 116% | 4: x 0>4 len 96% | 5: x 0>3 len 107% | 6: x 0>5 len 99% | 7: x 0>0 len 91% | 8: x 0>0 len 96% | 9: x 0>3 len 93% | 10: x 0>18 len 102%

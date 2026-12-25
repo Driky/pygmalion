@@ -98,3 +98,4 @@ How it covers what the first planner could not:
 - The full picture uses each Node's largest size. Every step then uses its own.
 - Steps joined by Keep still share one picture, so the room is there in advance.
 - Placed and Pinned Nodes never move. Everything else is planned around them.
+| `cut.js`, `cut.txt` | What a Rearrange would gain at each step: the plan split there, against one plan for all steps |

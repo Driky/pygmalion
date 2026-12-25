@@ -1,0 +1,56 @@
+ref tala         one order: cost 3583 x[0 0 0] moved[0 1 0] len 354 36ms 
+                   may split: cost 3583 x[0 0 0] moved[0 1 0] len 354 12ms []
+ref shoal        one order: cost 3776 x[0 0 0] moved[0 1 0] len 334 10ms 
+                   may split: cost 3776 x[0 0 0] moved[0 1 0] len 334 6ms []
+ref30 tala       one order: cost 40314 x[0 1 1] moved[0 0 0] len 3755 916ms 
+                   may split: cost 40314 x[0 1 1] moved[0 0 0] len 3755 896ms []
+ref30 shoal      one order: cost 46085 x[1 1 1] moved[0 0 1] len 4104 604ms 
+                   may split: cost 46085 x[1 1 1] moved[0 0 1] len 4104 622ms []
+hand tala        one order: cost 90143 x[0 0 0 0 0] moved[0 4 9 2 0] len 5564 1682ms 
+                   may split: cost 90143 x[0 0 0 0 0] moved[0 4 9 2 0] len 5564 1699ms []
+hand shoal       one order: cost 99809 x[0 0 0 1 1] moved[0 5 4 1 0] len 6002 1360ms 
+                   may split: cost 99809 x[0 0 0 1 1] moved[0 5 4 1 0] len 6002 1388ms []
+remove tala      one order: cost 71787 x[0 0 0 0 0] moved[0 0 0 0 0] len 3922 1028ms 
+                   may split: cost 70804 x[1 0 0 0 1] moved[0 1 0 0 0] len 3801 1253ms [[1,"0 of 31",5689],[2,"0 of 30",207]]
+remove shoal     one order: cost 74167 x[1 0 0 0 1] moved[0 0 1 1 0] len 3981 659ms 
+                   may split: cost 73824 x[1 0 0 0 1] moved[0 3 0 0 0] len 4014 961ms [[1,"0 of 31",1255]]
+container tala   one order: cost 90224 x[1 2 1 1 1] moved[0 3 3 2 1] len 5312 1717ms 
+                   may split: cost 80216 x[0 0 0 0 0] moved[0 2 5 2 1] len 4719 2270ms [[1,"0 of 32",9864],[2,"0 of 32",636],[4,"0 of 32",346]]
+container shoal  one order: cost 97299 x[1 1 0 0 0] moved[0 1 3 3 3] len 5746 1507ms 
+                   may split: cost 96304 x[0 0 0 0 0] moved[0 1 1 5 1] len 5679 2251ms [[4,"0 of 32",995]]
+size tala        one order: cost 84336 x[1 1 1 1 1] moved[0 5 4 1 0] len 4769 1459ms 
+                   may split: cost 84336 x[1 1 1 1 1] moved[0 5 4 1 0] len 4769 1418ms []
+size shoal       one order: cost 88486 x[1 1 1 1 1] moved[0 11 2 0 0] len 4763 1001ms 
+                   may split: cost 88486 x[1 1 1 1 1] moved[0 11 2 0 0] len 4763 967ms []
+still tala       one order: cost 60135 x[1 1 1 2 2] moved[0 0 3 0 0] len 5683 1584ms 
+                   may split: cost 60135 x[1 1 1 2 2] moved[0 0 3 0 0] len 5683 1655ms []
+still shoal      one order: cost 63913 x[2 2 1 1 1] moved[0 0 2 0 0] len 5756 1309ms 
+                   may split: cost 63913 x[2 2 1 1 1] moved[0 0 2 0 0] len 5756 1294ms []
+split tala       one order: cost 80401 x[1 0 0 3] moved[0 3 1 1] len 5733 1717ms 
+                   may split: cost 78639 x[0 0 0 2] moved[0 8 5 1] len 5492 2872ms [[1,"0 of 34",1761]]
+split shoal      one order: cost 86275 x[1 0 0 1] moved[0 2 0 1] len 6630 1445ms 
+                   may split: cost 86239 x[1 0 0 1] moved[0 3 4 1] len 6604 2656ms [[1,"0 of 34",37]]
+split6 tala      one order: cost 6120 x[0 0 0 0] moved[0 0 0 1] len 528 28ms 
+                   may split: cost 6120 x[0 0 0 0] moved[0 0 0 1] len 528 31ms []
+split6 shoal     one order: cost 7358 x[0 0 0 0] moved[0 0 0 2] len 610 7ms 
+                   may split: cost 7358 x[0 0 0 0] moved[0 0 0 2] len 610 11ms []
+ten tala         one order: cost 140698 x[0 0 0 1 1 1 1 1 1 1 1] moved[0 3 8 3 0 0 3 1 0 0 0] len 3375 1144ms 
+                   may split: cost 140698 x[0 0 0 1 1 1 1 1 1 1 1] moved[0 3 8 3 0 0 3 1 0 0 0] len 3375 1165ms []
+ten shoal        one order: cost 144892 x[0 0 1 2 2 2 2 2 2 2 2] moved[0 0 0 0 0 0 5 0 0 2 7] len 3311 857ms 
+                   may split: cost 144892 x[0 0 1 2 2 2 2 2 2 2 2] moved[0 0 0 0 0 0 5 0 0 2 7] len 3311 870ms []
+vpc tala         one order: cost 19854 x[0 0 0] moved[0 3 0] len 1164 86ms 
+                   may split: cost 19854 x[0 0 0] moved[0 3 0] len 1164 83ms []
+vpc shoal        one order: cost 20691 x[0 0 0] moved[0 2 0] len 1131 44ms 
+                   may split: cost 20691 x[0 0 0] moved[0 2 0] len 1131 46ms []
+ci tala          one order: cost 9990 x[0 0 0] moved[0 0 0] len 1228 80ms 
+                   may split: cost 9990 x[0 0 0] moved[0 0 0] len 1228 83ms []
+ci shoal         one order: cost 10505 x[0 0 0] moved[0 0 1] len 1094 28ms 
+                   may split: cost 10140 x[0 0 0] moved[0 0 0] len 1027 32ms [[2,"0 of 10",366]]
+events tala      one order: cost 12228 x[0 0 0] moved[0 0 0] len 1224 61ms 
+                   may split: cost 12228 x[0 0 0] moved[0 0 0] len 1224 64ms []
+events shoal     one order: cost 15956 x[0 0 0] moved[0 0 2] len 1636 40ms 
+                   may split: cost 15956 x[0 0 0] moved[0 0 2] len 1636 44ms []
+free tala        one order: cost 6005 x[0 0 0] moved[0 0 0] len 627 40ms 
+                   may split: cost 6005 x[0 0 0] moved[0 0 0] len 627 37ms []
+free shoal       one order: cost 5872 x[0 0 0] moved[0 0 0] len 612 17ms 
+                   may split: cost 5872 x[0 0 0] moved[0 0 0] len 612 14ms []

@@ -189,6 +189,7 @@ function makeRoom(call, rules) {
     for (const n of prev.g.nodes) if (!g.nodes.some(x => x.id === n.id)) was[n.id] = { box: prev.out.boxes[n.id], parent: n.parent };
     const T = tree(g), boxes = {}, arrive = [];
     for (const n of g.nodes) { const p = P0.get(n.id), b = prev.out.boxes[n.id]; if (!b) { if (!n.parent || prev.out.boxes[n.parent] ) arrive.push(n.id); } else { boxes[n.id] = b.slice(); if ((p.parent ?? null) !== (n.parent ?? null)) arrive.push(n.id); } }
+    { const whole = arrive.filter(i => !boxes[i]), inside = i => T.up(i).slice(1).some(p => whole.includes(p)); for (let i = arrive.length - 1; i >= 0; i--) if (inside(arrive[i])) arrive.splice(i, 1); } // a new Container brings its contents along, new or not
     const later = new Set(arrive.flatMap(i => T.all(i)));
     let cur = { ...prev, hand, was }; const jobs = [];
     const partial = ok => ({ ...g, nodes: g.nodes.filter(n => ok.has(n.id)), edges: g.edges.filter(e => ok.has(e.s) && ok.has(e.t)) });
