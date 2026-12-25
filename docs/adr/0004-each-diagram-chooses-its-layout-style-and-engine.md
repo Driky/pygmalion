@@ -11,7 +11,7 @@ Each Arrangement of a Diagram has a layout style, the engine that provides it an
 ## Consequences
 
 - The file format and the agent interface name the engine. A Scene whose engine is no longer available still opens and plays, because positions and routes are saved. Only a new layout needs another engine.
-- Pygmalion's own code holds Nodes in place, places new ones and applies pins, the same way for every engine. An engine only makes full layouts and routes Edges.
+- Pygmalion's own code holds Nodes in place, places new ones and applies pins, the same way for every engine. An engine only makes full layouts and routes Edges. A Recompute uses even less of it: the engine's layouts are starting points, and Pygmalion draws the Edges itself, because it compares far too many pictures to ask an engine to route each one.
 - An engine's own quirks, such as what a pin is relative to or whether it resizes Nodes, must not reach the author.
 - The choice is a setting of the Rearrange that starts the Arrangement, or of the Diagram for its first one. A new Rearrange takes over the choice in force. Changing it recomputes that Arrangement only. This was first decided for the whole Timeline, and changed once Arrangements were saved separately ([ADR 0005](0005-arrangements-are-saved-and-later-edits-adjust-them.md)).
 - Shoal is the default and is built first. TALA is in the v1 spec, but v1 can be released without it.
