@@ -211,7 +211,7 @@ impl eframe::App for App {
         if let Some(s) = &mut self.script {
             let size = self.compositor.texture().size();
             let app = frame.info().cpu_usage.unwrap_or(0.0) as f64 * 1e3;
-            s.costs(app, self.compositor.cost.total, (size.width, size.height));
+            s.costs(Some(app), self.compositor.cost.total, (size.width, size.height));
         }
         self.screenshots(ui);
     }

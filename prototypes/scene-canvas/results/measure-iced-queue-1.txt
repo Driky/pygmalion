@@ -1,0 +1,33 @@
+surface Bgra8Unorm
+Iced, unreleased main at 1778a67, release build: true
+
+Editor: playing  canvas 2864x1790 px, 783 frames, 52.2 fps
+  gap between frames  avg  19.17  p50  16.72  p95  34.37  p99  36.35  max  38.25 ms   longer than 1.5 refreshes: 117
+  CPU, main thread    avg   4.56  p50   4.51  p95   6.01  p99   7.10  max   7.77 ms
+  CPU, canvas only    avg   3.09  p50   3.04  p95   4.44  p99   5.40  max   6.58 ms
+
+Editor: playing, fast zoom and pan  canvas 2864x1790 px, 750 frames, 49.9 fps
+  gap between frames  avg  20.03  p50  16.78  p95  33.73  p99  34.96  max  36.42 ms   longer than 1.5 refreshes: 151
+  CPU, main thread    avg   3.65  p50   3.51  p95   4.94  p99   5.89  max   6.80 ms
+  CPU, canvas only    avg   2.09  p50   1.96  p95   3.31  p99   4.29  max   4.62 ms
+
+Editor: scrubbing  canvas 2864x1790 px, 519 frames, 51.8 fps
+  gap between frames  avg  19.31  p50  16.77  p95  33.84  p99  35.95  max  49.56 ms   longer than 1.5 refreshes: 81
+  CPU, main thread    avg   4.30  p50   4.30  p95   5.39  p99   5.92  max   6.72 ms
+  CPU, canvas only    avg   2.82  p50   2.79  p95   3.81  p99   4.59  max   5.61 ms
+
+Canvas only: playing  canvas 3840x2560 px, 780 frames, 52.0 fps
+  gap between frames  avg  19.24  p50  16.74  p95  33.49  p99  33.79  max  34.42 ms   longer than 1.5 refreshes: 120
+  CPU, main thread    avg   3.79  p50   3.95  p95   4.41  p99   4.86  max   5.34 ms
+  CPU, canvas only    avg   3.25  p50   3.37  p95   3.88  p99   4.33  max   5.18 ms
+
+Canvas only: playing, fast zoom and pan  canvas 3840x2560 px, 829 frames, 55.2 fps
+  gap between frames  avg  18.10  p50  16.71  p95  33.36  p99  33.71  max  35.33 ms   longer than 1.5 refreshes: 71
+  CPU, main thread    avg   3.01  p50   2.99  p95   4.28  p99   4.69  max   5.83 ms
+  CPU, canvas only    avg   2.42  p50   2.36  p95   3.70  p99   4.12  max   5.30 ms
+
+Editor: canvas changing size every frame  canvas 2274x1790 px, 241 frames, 30.0 fps
+  gap between frames  avg  33.35  p50  33.35  p95  33.81  p99  34.44  max  34.97 ms   longer than 1.5 refreshes: 241
+  CPU, main thread    avg   4.14  p50   4.09  p95   4.79  p99   5.20  max   5.75 ms
+  CPU, canvas only    avg   2.60  p50   2.52  p95   3.13  p99   3.49  max   3.82 ms
+

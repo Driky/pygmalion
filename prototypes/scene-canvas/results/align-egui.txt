@@ -1,0 +1,4 @@
+"Apple M4 Pro", surface Bgra8Unorm
+alignment, 40 captured frames during fast zoom, pan and playback, 3840x2560 px
+  frames with any picture showing past the toolkit's shape: 2
+  widest strip: 1 px

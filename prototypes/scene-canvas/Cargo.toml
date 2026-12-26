@@ -1,5 +1,5 @@
 [workspace]
-members = ["scene", "bench", "app-egui"]
+members = ["scene", "bench", "app-egui", "app-iced"]
 resolver = "3"
 
 [workspace.package]

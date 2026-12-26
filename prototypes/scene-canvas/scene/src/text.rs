@@ -15,7 +15,8 @@ pub struct Shaped {
 pub struct Texts {
     fonts: FontContext,
     layouts: LayoutContext<()>,
-    cache: HashMap<(String, u32, u32), Arc<Shaped>>,
+    /// By style, then by text, so that looking a label up needs no new String.
+    cache: HashMap<(u32, u32), HashMap<String, Arc<Shaped>>>,
 }
 
 impl Default for Texts {
@@ -34,8 +35,8 @@ impl Default for Texts {
 
 impl Texts {
     pub fn get(&mut self, text: &str, size: f32, weight: u32) -> Arc<Shaped> {
-        let key = (text.to_owned(), size.to_bits(), weight);
-        if let Some(s) = self.cache.get(&key) {
+        let style = (size.to_bits(), weight);
+        if let Some(s) = self.cache.get(&style).and_then(|c| c.get(text)) {
             return s.clone();
         }
         let mut b = self.layouts.ranged_builder(&mut self.fonts, text, 1.0, false);
@@ -54,11 +55,12 @@ impl Texts {
             }
         }
         // Counters make a new string every frame, so do not let the cache grow for ever.
-        if self.cache.len() > 2000 {
-            self.cache.clear();
+        let cache = self.cache.entry(style).or_default();
+        if cache.len() > 2000 {
+            cache.clear();
         }
         let s = Arc::new(Shaped { font, size, glyphs, width: layout.width(), cap: size * 0.727 });
-        self.cache.insert(key, s.clone());
+        cache.insert(text.to_owned(), s.clone());
         s
     }
 }

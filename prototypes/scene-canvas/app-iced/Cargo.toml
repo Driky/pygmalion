@@ -1,0 +1,11 @@
+[package]
+name = "app-iced"
+version = "0.0.0"
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+scene.workspace = true
+wgpu.workspace = true
+# Unreleased: the published 0.14 is still on an older wgpu than vello_gpu.
+iced = { git = "https://github.com/iced-rs/iced", rev = "1778a675d3183f40c2e7cc2ab3234fe03cdba734", default-features = false, features = ["wgpu", "advanced", "canvas", "tokio", "crisp", "web-colors"] }

@@ -1,0 +1,24 @@
+Apple M4 Pro (Metal), release build: true
+Each frame is drawn and waited for, so 'frame' is CPU and GPU one after the other. In a window they overlap.
+
+Whole Scene, playing  3840x2160
+  frame  avg   1.54  p50   1.48  p95   1.90  p99   3.04  max   4.16 ms   over 16.7 ms: 0 of 900
+  cpu    avg   0.92  p50   0.92  p95   1.09  p99   1.21  max   1.52 ms   effects 0.06, record 0.75, encode 0.10
+Whole Scene, playing, the full test display  3840x2560
+  frame  avg   1.46  p50   1.48  p95   1.65  p99   1.73  max   1.99 ms   over 16.7 ms: 0 of 900
+  cpu    avg   0.88  p50   0.90  p95   1.06  p99   1.09  max   1.24 ms   effects 0.05, record 0.73, encode 0.09
+Zooming and panning while playing  3840x2160
+  frame  avg   1.28  p50   1.24  p95   1.75  p99   2.50  max   3.69 ms   over 16.7 ms: 0 of 900
+  cpu    avg   0.66  p50   0.66  p95   1.04  p99   1.16  max   1.33 ms   effects 0.02, record 0.54, encode 0.09
+Zoomed in 8 times on the glow  3840x2160
+  frame  avg   1.05  p50   1.16  p95   1.59  p99   2.13  max   5.18 ms   over 16.7 ms: 0 of 900
+  cpu    avg   0.32  p50   0.36  p95   0.53  p99   0.66  max   0.81 ms   effects 0.10, record 0.14, encode 0.06
+Whole Scene, 0 glowing Elements  3840x2160
+  frame  avg   1.41  p50   1.38  p95   1.62  p99   1.80  max   1.93 ms   over 16.7 ms: 0 of 900
+  cpu    avg   0.84  p50   0.82  p95   1.03  p99   1.15  max   1.32 ms   effects 0.00, record 0.74, encode 0.10
+Whole Scene, 10 glowing Elements  3840x2160
+  frame  avg   2.40  p50   2.38  p95   2.75  p99   2.91  max   3.24 ms   over 16.7 ms: 0 of 900
+  cpu    avg   1.57  p50   1.51  p95   2.01  p99   2.21  max   2.34 ms   effects 0.75, record 0.69, encode 0.12
+Whole Scene, 27 glowing Elements  3840x2160
+  frame  avg   4.70  p50   4.55  p95   5.66  p99   6.02  max  20.04 ms   over 16.7 ms: 1 of 900
+  cpu    avg   3.20  p50   3.28  p95   3.76  p99   4.06  max   5.21 ms   effects 2.51, record 0.52, encode 0.16

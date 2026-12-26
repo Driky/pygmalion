@@ -37,6 +37,9 @@ pub struct Script {
     gaps: Series,
     app: Series,
     draw: Series,
+    /// Main thread only, waiting left out. Measured the same way in both editors.
+    thread: Series,
+    cpu: f64,
     size: (u32, u32),
     pub report: String,
 }
@@ -61,6 +64,8 @@ impl Script {
             gaps: Series::default(),
             app: Series::default(),
             draw: Series::default(),
+            thread: Series::default(),
+            cpu: 0.0,
             size: (0, 0),
             report: format!("{toolkit}, release build: {}\n", !cfg!(debug_assertions)),
         }
@@ -69,6 +74,7 @@ impl Script {
     /// Call at the start of each frame. None when all cases are done.
     pub fn frame(&mut self, canvas: Size) -> Option<Cue> {
         let now = Instant::now();
+        let cpu = thread_ms();
         let quick = std::env::var("QUICK").is_ok();
         if quick && self.case > 0 {
             return None;
@@ -79,7 +85,9 @@ impl Script {
             && let Some(last) = self.last
         {
             self.gaps.push((now - last).as_secs_f64() * 1e3);
+            self.thread.push(cpu - self.cpu);
         }
+        self.cpu = cpu;
         self.last = Some(now);
         if t > if quick { 4.0 } else { case.seconds } {
             use std::fmt::Write;
@@ -87,9 +95,12 @@ impl Script {
             let mean = self.gaps.mean();
             writeln!(self.report, "\n{}  canvas {}x{} px, {n} frames, {:.1} fps", case.name, self.size.0, self.size.1, 1000.0 / mean).unwrap();
             writeln!(self.report, "  gap between frames  {}   longer than 1.5 refreshes: {}", self.gaps.row(), self.gaps.over(25.0)).unwrap();
-            writeln!(self.report, "  CPU, whole frame    {}", self.app.row()).unwrap();
+            writeln!(self.report, "  CPU, main thread    {}", self.thread.row()).unwrap();
+            if !self.app.0.is_empty() {
+                writeln!(self.report, "  CPU, whole frame    {}", self.app.row()).unwrap();
+            }
             writeln!(self.report, "  CPU, canvas only    {}", self.draw.row()).unwrap();
-            (self.gaps, self.app, self.draw) = Default::default();
+            (self.gaps, self.app, self.draw, self.thread) = Default::default();
             self.case += 1;
             self.begun = now;
             self.last = None;
@@ -104,11 +115,19 @@ impl Script {
         })
     }
 
-    pub fn costs(&mut self, app_ms: f64, canvas_ms: f64, size: (u32, u32)) {
+    pub fn costs(&mut self, app_ms: Option<f64>, canvas_ms: f64, size: (u32, u32)) {
         if self.begun.elapsed().as_secs_f64() > WARM_UP {
-            self.app.push(app_ms);
+            self.app.0.extend(app_ms.map(|v| v as f32));
             self.draw.push(canvas_ms);
         }
         self.size = size;
     }
+}
+
+/// CPU time this thread has used so far.
+fn thread_ms() -> f64 {
+    let mut t = libc::timespec { tv_sec: 0, tv_nsec: 0 };
+    // SAFETY: `t` is a valid timespec for the call to fill in.
+    unsafe { libc::clock_gettime(libc::CLOCK_THREAD_CPUTIME_ID, &mut t) };
+    t.tv_sec as f64 * 1e3 + t.tv_nsec as f64 / 1e6
 }

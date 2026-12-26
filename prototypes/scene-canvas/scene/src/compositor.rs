@@ -238,7 +238,7 @@ impl Compositor {
             size: (size.0 as f64, size.1 as f64),
         };
         p.frame();
-        p.tree(None, &kids, &edges, &baked);
+        p.tree(None, kids, &edges, &baked);
         if let Some(d) = self.marked.map(|i| &world.elements[i]) {
             p.s.set_transform(camera * d.affine);
             p.s.set_paint(rgb([255, 0, 255]));

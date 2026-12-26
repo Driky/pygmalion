@@ -61,6 +61,7 @@ pub struct Style {
     pub glow: Glow,
 }
 
+#[derive(Clone)]
 pub struct Element {
     pub id: String,
     pub label: String,
@@ -72,6 +73,7 @@ pub struct Element {
     rank: f64,
 }
 
+#[derive(Clone)]
 struct Edge {
     s: usize,
     t: usize,
@@ -100,10 +102,12 @@ pub struct Action {
     pub end: f64,
 }
 
+#[derive(Clone)]
 pub struct Model {
     pub elements: Vec<Element>,
     edges: Vec<Edge>,
     pub actions: Vec<Action>,
+    children: BTreeMap<Option<usize>, Vec<usize>>,
 }
 
 #[derive(Clone, Debug)]
@@ -306,7 +310,7 @@ impl Model {
             a("dashboard", Track::Motion, "Tilt", 6.2, 8.2),
             a("counter", Track::Motion, "Follow burst", 8.8, 11.4),
         ];
-        Self { elements, edges, actions }
+        Self { children: Self::tree(&elements), elements, edges, actions }
     }
 
     pub fn find(&self, id: &str) -> usize {
@@ -396,7 +400,7 @@ impl Model {
                 p = self.elements[q].parent;
             }
         }
-        let edges = self.edges.iter().filter_map(|e| self.edge_at(e, &out, t)).collect();
+        let edges = self.edges.iter().filter_map(|e| self.edge_at(e, &out, &transitions, t)).collect();
         let (a, b) = self.span(FOLLOW);
         let done = (((t - a - 0.4) / (b - a - 0.4)).clamp(0.0, 1.0) * 1284.0) as u32;
         let counter = if done > 999 { format!("1,{:03}", done % 1000) } else { done.to_string() };
@@ -423,10 +427,10 @@ impl Model {
         }
     }
 
-    fn edge_at(&self, e: &Edge, els: &[Drawn], t: f64) -> Option<DrawnEdge> {
+    fn edge_at(&self, e: &Edge, els: &[Drawn], transitions: &[Transition; 3], t: f64) -> Option<DrawnEdge> {
         let (mut points, mut label) = (e.routes[0].clone(), e.labels[0]);
         let (mut trim, mut opacity) = (1.0, 1.0);
-        for tr in self.transitions() {
+        for tr in *transitions {
             let Some(to) = &e.routes[tr.0] else { continue };
             match &points {
                 None if t >= tr.1 => {
@@ -549,9 +553,13 @@ impl Model {
     }
 
     /// Element ids by parent, for the draw order and the layer list.
-    pub fn children(&self) -> BTreeMap<Option<usize>, Vec<usize>> {
+    pub fn children(&self) -> &BTreeMap<Option<usize>, Vec<usize>> {
+        &self.children
+    }
+
+    fn tree(elements: &[Element]) -> BTreeMap<Option<usize>, Vec<usize>> {
         let mut m: BTreeMap<_, Vec<_>> = BTreeMap::new();
-        for (i, e) in self.elements.iter().enumerate() {
+        for (i, e) in elements.iter().enumerate() {
             m.entry(e.parent).or_default().push(i);
         }
         m
