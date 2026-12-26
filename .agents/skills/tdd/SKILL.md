@@ -1,39 +1,45 @@
 ---
 name: tdd
-description: Test-driven development. Use when the user wants to build features or fix bugs test-first, mentions "red-green-refactor", or wants integration tests.
+description: Strict TDD micro-cycle with per-step commits. Use when implementing any feature or fix that adds or changes runtime behavior, when the user says TDD, red/green, or test-first, or as the implementation phase of a story or review-fix plan.
+user_invocable: true
 ---
 
-# Test-Driven Development
+# tdd
 
-TDD is the red → green loop. This skill is the reference that makes that loop produce tests worth keeping: what a good test is, where tests go, the anti-patterns, and the rules of the loop. Every section applies on every cycle: consult them before and during the loop, not after.
+Write only 1 test, red state, commit, write minimal code to pass test, green
+state, commit, refactor if necessary, green state, commit. REPEAT until done.
 
-When exploring the codebase, read `GLOSSARY.md` (if it exists) so test names and interface vocabulary match the project's domain language, and respect ADRs in the area you're touching.
+For the shape of each test (which interface it goes through, what it may
+mock, where expected values come from, named values at the top,
+parameterization, titles), follow the `test-writing` skill.
 
-## What a good test is
+## The micro-cycle
 
-Tests verify behavior through public interfaces, not implementation details. Code can change entirely; tests shouldn't. A good test reads like a specification: "user can checkout with valid cart" tells you exactly what capability exists, and it survives refactors because it doesn't care about internal structure.
+1. `test:` write exactly ONE failing test. Run it and confirm RED for the
+   right reason. Commit.
+2. `feat:` / `fix:` write the minimal code to pass. Full suite GREEN. Commit.
+3. `refactor:` only if needed. Full suite GREEN. Commit.
+4. Repeat until the scope is done.
 
-See [tests.md](tests.md) for examples and [mocking.md](mocking.md) for mocking guidelines.
+## Honest scoping
 
-## Seams: where tests go
+- Only genuinely NEW runtime behavior gets a red-green cycle.
+- Test-file cleanup and behavior-preserving refactors of already-covered code
+  are single commits with the suite green. Never invent a fake red test to
+  justify one.
+- If a supposedly red test passes immediately, the behavior already exists:
+  stop, say so, and fold the change into a refactor commit instead.
+- When code has layered fallbacks (a `default=` hook, then an `except` branch, then a last-resort render), the test input must get past every earlier layer to reach the line you are changing. Prove it before the green commit: put the old or naive form of the line back and confirm the new test fails. A test that covers the area through an earlier layer does not cover this line.
+- A defensive guard only deserves a cycle if you can articulate a real
+  production path to the guarded state; state that path in the test (see the
+  `test-writing` skill). An unjustifiable guard plus its test is double dead
+  weight: drop both.
 
-A **seam** is the public boundary you test at: the interface where you observe behavior without reaching inside. Tests live at seams, never against internals.
+## Commit rules
 
-**Test only at pre-agreed seams.** Before writing any test, write down the seams under test and confirm them with the user. No test is written at an unconfirmed seam. You can't test everything, so agreeing the seams up front is how testing effort lands on the critical paths and complex logic instead of every edge case.
-
-Ask: "What's the public interface, and which seams should we test?" Give each proposed seam a one-line note on what it catches and what it misses.
-
-When the shape of that interface is itself in question (how deep the module is, where the seam belongs, what the interface should expose), call the Skill tool with "codebase-design" for the vocabulary. It is the shared source of the module, interface, depth, seam, adapter, leverage and locality terms, and it is a reference to consult, not a session to run.
-
-## Anti-patterns
-
-- **Implementation-coupled**: mocks internal collaborators, tests private methods, or verifies through a side channel (querying the database instead of using the interface). The tell: the test breaks when you refactor but behavior hasn't changed.
-- **Tautological**: the assertion recomputes the expected value the way the code does (`expect(add(a, b)).toBe(a + b)`, a snapshot derived by hand the same way, a constant asserted equal to itself), so it passes by construction and can never disagree with the code. Expected values must come from an independent source of truth: a known-good literal, a worked example, the spec.
-- **Mock drift**: a boundary mock returns, raises or writes something the real dependency never would, so the test passes against behaviour that doesn't exist. Take the mock's behaviour from an independent source of truth too: a recorded response, the dependency's docs or types, a contract test.
-- **Horizontal slicing**: writing all tests first, then all implementation. Bulk tests verify _imagined_ behavior: you test the _shape_ of things rather than user-facing behavior, the tests go insensitive to real changes, and you commit to test structure before understanding the implementation. Work in **vertical slices** instead: one test → one implementation → repeat, each test a **tracer bullet** that responds to what the last cycle taught you.
-
-## Rules of the loop
-
-- **Red before green.** Write the failing test first, then only enough code to pass it. Don't anticipate future tests or add speculative features.
-- **One slice at a time.** One seam, one test, one minimal implementation per cycle.
-- **Refactoring is not part of the loop.** It belongs to the review stage (see the `code-review` skill), not the red → green implementation cycle.
+- Conventional commit prefixes: `test:` / `feat:` / `fix:` / `refactor:`.
+- Full suite green at every green and refactor commit, not just the new test.
+- No Claude attribution lines.
+- No ticket IDs or acceptance-criteria numbers in code, test files, or test
+  names. Test titles state intent ("rejects empty pipeline name"), not process
+  references ("AC3").
