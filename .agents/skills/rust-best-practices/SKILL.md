@@ -38,7 +38,7 @@ The `tdd` skill owns the cycle and the `test-writing` skill owns the shape of a 
 
 ### Comments and TODOs
 
-The handbook asks for an issue reference on every `TODO` (`// TODO(#42): ...`, `// See issue #123`) and links comments to numbered decision records. Do neither. Source and test files carry no ticket IDs, issue numbers, or decision-record numbers, and a commit hook blocks them. Explain the why in plain terms in the comment. If work is left over, file the ticket and leave no `TODO` behind.
+The handbook asks for an issue reference on every `TODO` (`// TODO(#42): ...`, `// See issue #123`) and links comments to numbered decision records. Do neither. Source and test files carry no ticket IDs, issue numbers, or decision-record numbers. Explain the why in plain terms in the comment. If work is left over, file the ticket and leave no `TODO` behind.
 
 `todo!()` and `unimplemented!()` do not get committed: a stub for code that does not exist yet is dead code.
 
