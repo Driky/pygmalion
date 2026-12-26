@@ -1,0 +1,11 @@
+[package]
+name = "bench"
+version = "0.0.0"
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+scene.workspace = true
+wgpu.workspace = true
+pollster.workspace = true
+image.workspace = true
