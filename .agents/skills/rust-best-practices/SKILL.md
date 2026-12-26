@@ -25,7 +25,7 @@ This is the per-language skill for Rust, the counterpart of `python-writing` and
 
 ## House rules
 
-Everything below this section, and every file under `references/`, is the vendored handbook, unchanged apart from the `TODO` line of the quick reference. It was not written for these repos, so where it disagrees with a house skill or a `CLAUDE.md`, the house rule wins. The known disagreements:
+Everything below this section, and every file under `references/`, is the vendored handbook, unchanged. It was not written for these repos, so where it disagrees with a house skill or a `CLAUDE.md`, the house rule wins. The known disagreements:
 
 ### Tests
 
@@ -36,9 +36,7 @@ The `tdd` skill owns the cycle and the `test-writing` skill owns the shape of a 
 - Test function names state the behavior in the domain's terms. A nested `mod` named after the unit is fine; the `test_` prefix and "happy path" names are not.
 - No `#[ignore]` placeholder tests and no test written ahead of its cycle. One failing test per red commit.
 
-### Comments and TODOs
-
-The handbook asks for an issue reference on every `TODO` (`// TODO(#42): ...`, `// See issue #123`) and links comments to numbered decision records. Do neither. Source and test files carry no ticket IDs, issue numbers, or decision-record numbers. Explain the why in plain terms in the comment. If work is left over, file the ticket and leave no `TODO` behind.
+### Stubs
 
 `todo!()` and `unimplemented!()` do not get committed: a stub for code that does not exist yet is dead code.
 
@@ -128,5 +126,5 @@ impl Connection<Connected> {
 ### Documentation
 - `//` comments explain *why* (safety, workarounds, design rationale)
 - `///` doc comments explain *what* and *how* for public APIs
-- For leftover work, see "Comments and TODOs" in the house rules above (the handbook's `// TODO(#42): ...` form is not used here)
+- Every `TODO` needs a linked issue: `// TODO(#42): ...`
 - Enable `#![deny(missing_docs)]` for libraries

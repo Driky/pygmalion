@@ -1,17 +1,13 @@
 #!/usr/bin/env bash
 # Prints every ADDED line of the index as "file:line: content".
-# Shared by the pre-commit guards so the diff walking lives in one place.
+# Used by the pre-commit dash guard.
 #
 # Argument 1: extended regex of file paths to skip (lockfiles, minified assets).
-# Env INCLUDE_UNSTAGED=1 also scans unstaged changes (for `git commit -a`).
 set -uo pipefail
 exclude="${1:-}"
 
 # core.quotePath=false keeps non-ASCII paths readable instead of C-quoted.
 diff=$(git -c core.quotePath=false diff --cached -U0 --diff-filter=d 2>/dev/null || true)
-if [ "${INCLUDE_UNSTAGED:-0}" = "1" ]; then
-  diff+=$'\n'$(git -c core.quotePath=false diff -U0 --diff-filter=d 2>/dev/null || true)
-fi
 [ -z "$diff" ] && exit 0
 
 # Track "+++ b/<file>" and "@@ +N" hunk headers so each added line gets its

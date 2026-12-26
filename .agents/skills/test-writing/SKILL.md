@@ -111,9 +111,7 @@ Internal-only constants need no pinning test; importing them is enough.
 
 ## Titles state intent
 
-Test titles describe the behavior ("rejects empty pipeline name"), never
-process references (ticket IDs, acceptance-criteria numbers, sequence
-markers). Same rule as the `tdd` skill's commit rules.
+Test titles describe the behavior ("rejects empty pipeline name").
 
 Titles and case-table row labels use the domain's terms for the behavior, the same words the production code should use (see "Name with the domain's established terms" in the `code-writing` skill).
 

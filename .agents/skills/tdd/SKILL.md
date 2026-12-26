@@ -40,6 +40,4 @@ parameterization, titles), follow the `test-writing` skill.
 - Conventional commit prefixes: `test:` / `feat:` / `fix:` / `refactor:`.
 - Full suite green at every green and refactor commit, not just the new test.
 - No Claude attribution lines.
-- No ticket IDs or acceptance-criteria numbers in code, test files, or test
-  names. Test titles state intent ("rejects empty pipeline name"), not process
-  references ("AC3").
+- Test titles state intent ("rejects empty pipeline name").
