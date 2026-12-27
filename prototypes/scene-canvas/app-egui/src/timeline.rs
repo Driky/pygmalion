@@ -69,6 +69,7 @@ impl App {
             self.lane.zoom = fit;
         }
         let input = ui.interact(area, kit::id("lane"), Sense::click_and_drag());
+        input.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Group, true, "Actions"));
         let pointer = ui.input(|i| i.pointer.latest_pos());
         let mut zoom_by = if zoom_in { 1.4 } else if zoom_out { 1.0 / 1.4 } else { 1.0 };
         if input.contains_pointer() {
@@ -145,6 +146,7 @@ impl App {
             head.text(pos2(rect.left() + 41.0, row.center().y), Align2::LEFT_CENTER, label, font(W::Regular, 12.5), c(if on { t.ink } else { t.soft }));
             head.text(pos2(area.left() - 14.0, row.center().y), Align2::RIGHT_CENTER, property, font(W::Regular, 11.5), c(t.faint));
             let r = ui.interact(Rect::from_min_max(row.min, pos2(area.left(), row.bottom())), kit::id("track").with(n), Sense::click());
+            r.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, format!("{label}, {property}")));
             if r.clicked() {
                 self.selected = *who;
             }

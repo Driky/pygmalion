@@ -1,0 +1,129 @@
+== fit-En
+En: 0 of 4 cases cut something off
+== fit-De
+props De Above: narrowest 234 pt
+props De Ellipsis: narrowest 234 pt
+stock De Above: narrowest 234 pt
+stock De Ellipsis: narrowest 234 pt
+De: 0 of 4 cases cut something off
+== fit-Fr
+Fr: 0 of 4 cases cut something off
+== fit-Ja
+Ja: 0 of 4 cases cut something off
+== timing
+frames until nothing moves any more, and the largest late move in points
+Plain, 2 passes at most, egui_dock: first shown (0, 0.0)
+Plain, 2 passes at most, egui_dock: language changed (0, 0.0)
+Plain, 2 passes at most, egui_dock: other Element (0, 0.0)
+Plain, 2 passes at most, egui_dock: edge dragged by up to 56 pt, edge follows 1 frames late, contents then settle 0 frames late by 0 pt
+Plain, 2 passes at most, egui_tiles: first shown (0, 0.0)
+Plain, 2 passes at most, egui_tiles: language changed (1, 0.0)
+Plain, 2 passes at most, egui_tiles: other Element (0, 0.0)
+Plain, 2 passes at most, egui_tiles: edge dragged by up to 50 pt, edge follows 1 frames late, contents then settle 0 frames late by 0 pt
+Taffy, 2 passes at most, egui_dock: first shown (1, 757.0)
+Taffy, 2 passes at most, egui_dock: language changed (1, 65.0)
+Taffy, 2 passes at most, egui_dock: other Element (1, 2122.0)
+Taffy, 2 passes at most, egui_dock: edge dragged by up to 56 pt, edge follows 1 frames late, contents then settle 1 frames late by 7 pt
+Taffy, 2 passes at most, egui_tiles: first shown (1, 757.0)
+Taffy, 2 passes at most, egui_tiles: language changed (1, 65.0)
+Taffy, 2 passes at most, egui_tiles: other Element (1, 2122.0)
+Taffy, 2 passes at most, egui_tiles: edge dragged by up to 50 pt, edge follows 1 frames late, contents then settle 1 frames late by 7 pt
+Taffy, 3 passes at most, egui_dock: first shown (0, 0.0)
+Taffy, 3 passes at most, egui_dock: language changed (0, 0.0)
+Taffy, 3 passes at most, egui_dock: other Element (0, 0.0)
+Taffy, 3 passes at most, egui_dock: edge dragged by up to 56 pt, edge follows 1 frames late, contents then settle 0 frames late by 0 pt
+Taffy, 3 passes at most, egui_tiles: first shown (0, 0.0)
+Taffy, 3 passes at most, egui_tiles: language changed (0, 0.0)
+Taffy, 3 passes at most, egui_tiles: other Element (0, 0.0)
+Taffy, 3 passes at most, egui_tiles: edge dragged by up to 50 pt, edge follows 1 frames late, contents then settle 0 frames late by 0 pt
+Flex, 2 passes at most, egui_dock: first shown (0, 0.0)
+Flex, 2 passes at most, egui_dock: language changed (0, 0.0)
+Flex, 2 passes at most, egui_dock: other Element (0, 0.0)
+Flex, 2 passes at most, egui_dock: edge dragged by up to 56 pt, edge follows 1 frames late, contents then settle 0 frames late by 0 pt
+Flex, 2 passes at most, egui_tiles: first shown (0, 0.0)
+Flex, 2 passes at most, egui_tiles: language changed (0, 0.0)
+Flex, 2 passes at most, egui_tiles: other Element (0, 0.0)
+Flex, 2 passes at most, egui_tiles: edge dragged by up to 50 pt, edge follows 1 frames late, contents then settle 0 frames late by 0 pt
+== access
+
+== What a screen reader meets
+egui_dock and our list: Button 35, Canvas 1, ColorWell 1, ComboBox 1, Group 1, MultilineTextInput 1, Pane 2 (2 without a name), RadioButton 6, ScrollBar 2 (2 without a name), Slider 5, SpinButton 9, Splitter 5 (5 without a name), Switch 1, Tab 5, TextInput 1, Tree 1, TreeItem 22, Unknown 1 (1 without a name)
+egui_dock and egui_ltreeview: Button 35, Canvas 1, ColorWell 1, ComboBox 1, Group 1, MultilineTextInput 1, Pane 2 (2 without a name), RadioButton 6, ScrollBar 2 (2 without a name), Slider 5, SpinButton 9, Splitter 5 (5 without a name), Switch 1, Tab 5, TextInput 1, Unknown 2 (2 without a name)
+egui_tiles and our list: Button 39, Canvas 1, ColorWell 1, ComboBox 1, Group 1, MultilineTextInput 1, Pane 2 (2 without a name), RadioButton 6, ScrollBar 2 (2 without a name), Slider 5, SpinButton 9, Switch 1, TextInput 1, Tree 1, TreeItem 22, Unknown 6 (6 without a name)
+
+== Tab, from the start
+egui_dock: Button "Select" > Button "Move the view" > Button "Diagram" > Button "Shape" > Button "Edge" > Button "Text" > Button "Image" > Button "Export" > Button "Light interface" > Button "egui alone" > Button "egui_taffy" > Button "egui_flex" > Button "above" > Button "ellipsis" > Button "ours" > Button "egui_ltreeview" > Button "English" > Button "Deutsch" > Button "Français" > Button "日本語" > Button "Reset" > Tab "Timeline" > Button "To the start" > Button "Play" > Button "Loop" > Button "Snap" > Button "Zoom out" > Button "Zoom in" > Group "Actions" > Button "Diagram, Structure" > Button "worker, Glow" > Button "worker, Scale" > Button "queue, Flow" > Button "db, Scale" > Button "load balancer, Rotation" > Button "Observability, Opacity" > Tab "Elements" > TreeItem "worker" > Unknown "" > Button "Show tab bar" > Tab "Properties" > Tab "Stock controls" > Tab "Event log" > TextInput "Name" > SpinButton "X position" > SpinButton "Y position" > SpinButton "Rotation" > SpinButton "Scale" > RadioButton "Blue" > RadioButton "Violet" > RadioButton "Green" > RadioButton "Orange" > RadioButton "Pink" > RadioButton "Grey" > ColorWell "Colour" > ComboBox "Font" > Slider "Opacity" > SpinButton "Opacity" > Slider "Corners" > SpinButton "Corners" > Switch "Glow" > Slider "Radius" > SpinButton "Radius" > Slider "Strength" > SpinButton "Strength" > Slider "Flow" > SpinButton "Flow" > MultilineTextInput "Notes" > Splitter "" > Splitter ""
+egui_tiles: Button "Select" > Button "Move the view" > Button "Diagram" > Button "Shape" > Button "Edge" > Button "Text" > Button "Image" > Button "Export" > Button "Light interface" > Button "egui alone" > Button "egui_taffy" > Button "egui_flex" > Button "above" > Button "ellipsis" > Button "ours" > Button "egui_ltreeview" > Button "English" > Button "Deutsch" > Button "Français" > Button "日本語" > Button "Reset" > Unknown "" > Button "Elements" > TreeItem "worker" > Unknown "" > Button "Properties" > Button "Stock controls" > Button "Event log" > TextInput "Name" > SpinButton "X position" > SpinButton "Y position" > SpinButton "Rotation" > SpinButton "Scale" > RadioButton "Blue" > RadioButton "Violet" > RadioButton "Green" > RadioButton "Orange" > RadioButton "Pink" > RadioButton "Grey" > ColorWell "Colour" > ComboBox "Font" > Slider "Opacity" > SpinButton "Opacity" > Slider "Corners" > SpinButton "Corners" > Switch "Glow" > Slider "Radius" > SpinButton "Radius" > Slider "Strength" > SpinButton "Strength" > Slider "Flow" > SpinButton "Flow" > MultilineTextInput "Notes" > Unknown "" > Unknown "" > Unknown "" > Button "Timeline" > Button "To the start" > Button "Play" > Button "Loop" > Button "Snap" > Button "Zoom out" > Button "Zoom in" > Group "Actions" > Button "Diagram, Structure" > Button "worker, Glow" > Button "worker, Scale" > Button "queue, Flow" > Button "db, Scale" > Button "load balancer, Rotation"
+
+== Keys
+slider: 18 > two steps 20 > Home 0 (focus Slider "Radius")
+list: worker > up dead letters
+list, Shift+F10: Button 35, Canvas 1, ColorWell 1, ComboBox 1, Group 1, Menu 1 (1 without a name), MenuItem 5, MultilineTextInput 1, Pane 2 (2 without a name), RadioButton 6, ScrollBar 2 (2 without a name), Slider 5, SpinButton 9, Splitter 5 (5 without a name), Switch 1, Tab 5, TextInput 1, Tree 1, TreeItem 22, Unknown 1 (1 without a name)
+ ArrowDown: MenuItem "Rename"; ArrowDown: MenuItem "Duplicate"; ArrowDown: MenuItem "Animate"; ArrowRight: MenuItem "Reveal"; ArrowRight: MenuItem "Fade";
+Enter: log says "command: Fade", focus TreeItem "dead letters", still selected dead letters
+menu, Escape: focus TreeItem "dead letters", menu items left 0
+dialog: focus Button "Cancel" > Button "Delete" > Button "Cancel" > Button "Delete" > Button "Cancel"; Escape: open false, focus TreeItem "dead letters"
+dropdown in the dialog: 6 options, focus ListBoxOption "MP4, H.264"; Escape: options 0, dialog open true, focus ComboBox "Format"; Escape again: dialog open false
+searchable dropdown: focus ListBoxOption "Inter"; typed ecl, Down, Enter: Some("Éclair Display"), focus ComboBox "Font"
+colour: focus Slider "Saturation and brightness" > Slider "Hue" > SpinButton "Hue" > SpinButton "Saturation" > SpinButton "Brightness" > TextInput "Hex" > ComboBox "Font" > Slider "Opacity" > SpinButton "Opacity"; Escape: focus ColorWell "Colour"
+Tab to Notes, below the edge: focus MultilineTextInput "Notes", at [[1314.0 566.1] - [1584.0 641.6]]
+
+== Accents and input methods, as egui receives them
+composing: "日本語"
+committed: "日本語"
+dead key, combining accent, emoji: "日本語é e\u{301} 👩\u{200d}💻"
+Backspace over the joined emoji: "日本語é e\u{301} 👩\u{200d}"
+undo: "日本語é e\u{301} 👩\u{200d}💻"
+== clicks
+list: click orders (focus true TreeItem "orders"), Down billing, Up orders
+Space after a click on the list: played true
+list: Shift+F10 opens 5 items
+list: F2 opens a dialog true
+Slider: click 30, Right and Up 32 (focus Slider "Radius")
+SpinButton: click 18, Right and Up 18 (focus SpinButton "Radius")
+Hue: click 180, Shift+Right 190 (focus Slider "Hue")
+Switch Glow: click, focus nothing
+RadioButton Blue: click, focus nothing
+Button Loop: click, focus nothing
+Tab Stock controls: click, focus nothing
+ComboBox Font: click, focus ListBoxOption "Inter"
+ColorWell Colour: click, focus Slider "Saturation and brightness"
+TextInput Name: click, focus TextInput "Name"
+== drag
+140 drops: 107 float, 33 docked, 0 stuck
+out of the canvas again: Some((true, [Properties], true)), canvas Some((false, [Canvas], false))
+back home: Some((false, [Stock, Properties, Log], true))
+corner of the floating panel: Some([742.0 631.2])
+floating Properties, made as small as it goes: Some([242.0 207.1])
+Shift+F10 on the tab, MenuItem "Dock", Enter: Some((false, [Stock, Log, Properties], true))
+Shift+F10 on the tab, MenuItem "Float", Enter: Some((true, [Properties], true))
+== floating
+En Above, set Above, floating true: label Some([[517.0 504.9] - [562.6 519.4]]), slider [[576.0 498.1] - [669.0 526.1]]
+En Ellipsis, set Ellipsis, floating true: label Some([[517.0 504.9] - [562.6 519.4]]), slider [[576.0 498.1] - [669.0 526.1]]
+De Above, set Above, floating true: label Some([[517.0 549.1] - [654.4 563.6]]), slider [[517.0 568.1] - [669.0 596.1]]
+De Ellipsis, set Ellipsis, floating true: label Some([[517.0 532.6] - [601.4 547.1]]), slider [[614.0 526.1] - [669.0 554.1]]
+== spoken
+TextInput | name Some("Name") | value Some("worker") | number None (None to None) | toggled None | selected None
+SpinButton | name Some("X position") | value Some("845") | number Some(844.8499999999999) (Some(-9999.0) to Some(9999.0)) | toggled None | selected None
+SpinButton | name Some("Y position") | value Some("861") | number Some(861.0) (Some(-9999.0) to Some(9999.0)) | toggled None | selected None
+SpinButton | name Some("Rotation") | value Some("0") | number Some(0.0) (Some(-3600.0) to Some(3600.0)) | toggled None | selected None
+SpinButton | name Some("Scale") | value Some("100") | number Some(100.0) (Some(10.0) to Some(2000.0)) | toggled None | selected None
+RadioButton | name Some("Blue") | value None | number None (None to None) | toggled Some(False) | selected None
+RadioButton | name Some("Violet") | value None | number None (None to None) | toggled Some(False) | selected None
+RadioButton | name Some("Green") | value None | number None (None to None) | toggled Some(False) | selected None
+RadioButton | name Some("Orange") | value None | number None (None to None) | toggled Some(True) | selected None
+RadioButton | name Some("Pink") | value None | number None (None to None) | toggled Some(False) | selected None
+RadioButton | name Some("Grey") | value None | number None (None to None) | toggled Some(False) | selected None
+ColorWell | name Some("Colour") | value Some("#F4A63E") | number None (None to None) | toggled None | selected None
+ComboBox | name Some("Font") | value Some("Inter") | number None (None to None) | toggled None | selected None
+Slider | name Some("Opacity") | value Some("100%") | number Some(1.0) (Some(0.0) to Some(1.0)) | toggled None | selected None
+SpinButton | name Some("Opacity") | value Some("100") | number Some(100.0) (Some(0.0) to Some(100.0)) | toggled None | selected None
+Slider | name Some("Corners") | value Some("8") | number Some(8.0) (Some(0.0) to Some(40.0)) | toggled None | selected None
+SpinButton | name Some("Corners") | value Some("8") | number Some(8.0) (Some(0.0) to Some(40.0)) | toggled None | selected None
+Switch | name Some("Glow") | value None | number None (None to None) | toggled Some(True) | selected None
+Slider | name Some("Radius") | value Some("18") | number Some(18.0) (Some(0.0) to Some(60.0)) | toggled None | selected None
+SpinButton | name Some("Radius") | value Some("18") | number Some(18.0) (Some(0.0) to Some(60.0)) | toggled None | selected None
+Slider | name Some("Strength") | value Some("100%") | number Some(1.0) (Some(0.0) to Some(2.0)) | toggled None | selected None
+SpinButton | name Some("Strength") | value Some("100") | number Some(100.0) (Some(0.0) to Some(200.0)) | toggled None | selected None
+Slider | name Some("Flow") | value Some("35%") | number Some(0.3499999940395355) (Some(0.0) to Some(2.0)) | toggled None | selected None
+SpinButton | name Some("Flow") | value Some("35") | number Some(35.0) (Some(0.0) to Some(200.0)) | toggled None | selected None
