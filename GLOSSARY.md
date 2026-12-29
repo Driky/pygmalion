@@ -138,6 +138,26 @@ _Avoid_: Link, bind
 A named moment on the **Timeline** that can be jumped to and that **Actions** can be linked to. It changes nothing in the picture.
 _Avoid_: Step, bookmark, chapter
 
-**Recording range**:
+**Export range**:
 The part of the **Timeline** that becomes a video. It never changes the **Scene**, whose own length follows its content.
-_Avoid_: Scene duration, work area
+_Avoid_: Recording range, scene duration, work area
+
+**Operation**:
+One change to a **Scene** as its author means it, such as placing a **Node** or pinning it, together with everything that follows from it.
+_Avoid_: Command, mutation
+
+**Undo step**:
+One or more **Operations** by one author that are applied together and undone together.
+_Avoid_: Transaction, history entry
+
+**Record**:
+To make a change that starts at a chosen moment on the **Timeline** and leaves everything before it as it was.
+_Avoid_: Capture, auto-key
+
+**Correct**:
+To change a value where it was set, whether as a starting value or by an earlier change, instead of adding a change at the current moment.
+_Avoid_: Fix, overwrite
+
+**Revert**:
+To take back a single **Undo step** while keeping the ones made after it.
+_Avoid_: Roll back, undo
